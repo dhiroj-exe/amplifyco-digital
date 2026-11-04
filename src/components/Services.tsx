@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence, useScroll, useMotionValueEvent, useTransform, useSpring } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useMotionValueEvent, useTransform } from "framer-motion";
 import { useState, useRef } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -200,10 +200,17 @@ export default function Services() {
         {!isMobile && (
           <div className="absolute right-12 top-1/2 -translate-y-1/2 flex flex-col gap-8 z-20">
             {services.map((_, index) => (
-              <div key={index} className="relative group cursor-pointer" onClick={() => {
-                const target = (index / (services.length - 1)) * (containerRef.current?.scrollHeight || 0);
-                window.scrollTo({ top: target, behavior: "smooth" });
-              }}>
+              <div 
+                key={index} 
+                className="relative group cursor-pointer" 
+                onClick={() => {
+                  if (!containerRef.current) return;
+                  const containerTop = containerRef.current.getBoundingClientRect().top + window.scrollY;
+                  const scrollDistance = containerRef.current.scrollHeight - window.innerHeight;
+                  const target = containerTop + (index / (services.length - 1)) * Math.max(0, scrollDistance);
+                  window.scrollTo({ top: target, behavior: "smooth" });
+                }}
+              >
                 <motion.div 
                   animate={{ 
                     height: activeIndex === index ? 40 : 8,

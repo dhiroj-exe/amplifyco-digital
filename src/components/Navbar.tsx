@@ -3,7 +3,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
@@ -57,13 +58,18 @@ export default function Navbar() {
           <Button variant="outline" className="rounded-full border-white/20 text-white hover:bg-white/10 transition-colors" onClick={() => setIsMeetingModalOpen(true)}>
             Schedule Meeting
           </Button>
-          <Button variant="default" className="rounded-full bg-white text-black hover:bg-gray-200 transition-colors">
-            <Link href="/contact">Start Project</Link>
-          </Button>
+          <Link 
+            href="/contact" 
+            className={cn(buttonVariants({ variant: "default" }), "rounded-full bg-white text-black hover:bg-gray-200 transition-colors")}
+          >
+            Start Project
+          </Link>
         </div>
         
         {/* Mobile Menu Toggle */}
         <button 
+          type="button"
+          aria-label="Toggle menu"
           className="md:hidden text-white p-2 focus:outline-none"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
@@ -107,12 +113,13 @@ export default function Navbar() {
                 >
                   Schedule Meeting
                 </Button>
-                <Button 
-                  variant="default" 
-                  className="w-full justify-center rounded-full bg-white text-black hover:bg-gray-200 transition-colors"
+                <Link 
+                  href="/contact" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={cn(buttonVariants({ variant: "default" }), "w-full justify-center rounded-full bg-white text-black hover:bg-gray-200 transition-colors")}
                 >
-                  <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>Start Project</Link>
-                </Button>
+                  Start Project
+                </Link>
               </div>
             </div>
           </motion.div>

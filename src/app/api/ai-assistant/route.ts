@@ -12,7 +12,7 @@ const KNOWLEDGE_BASE = {
   ],
   contact: [
     "You can reach us through the Contact page.",
-    "We also accept executive inquiries at anplifycodigital@gmail.com.",
+    "We also accept executive inquiries at amplifycodigital@gmail.com.",
     "Would you like me to direct you to schedule a meeting?"
   ],
   general: [
@@ -26,7 +26,7 @@ const KNOWLEDGE_BASE = {
 };
 
 function generateBotResponse(message: string): string {
-  const lowerMsg = message.toLowerCase();
+  const lowerMsg = (message || '').toLowerCase();
 
   if (lowerMsg.includes('service') || lowerMsg.includes('what do you do') || lowerMsg.includes('offer')) {
     return KNOWLEDGE_BASE.services[Math.floor(Math.random() * KNOWLEDGE_BASE.services.length)];
@@ -57,8 +57,12 @@ export async function POST(request: Request) {
 
     const latestMessage = messages[messages.length - 1];
 
-    if (latestMessage.role !== 'user') {
-      return NextResponse.json({ error: 'Latest message must be from user' }, { status: 400 });
+    if (!latestMessage || latestMessage.role !== 'user' || typeof latestMessage.content !== 'string') {
+      return NextResponse.json({ error: 'Latest message must be from user with valid content string' }, { status: 400 });
+    }
+
+    if (latestMessage.content.length > 2000) {
+      return NextResponse.json({ error: 'Message exceeds maximum length' }, { status: 400 });
     }
 
     // Simulate network delay for realism

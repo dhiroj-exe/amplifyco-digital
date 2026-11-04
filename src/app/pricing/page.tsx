@@ -123,6 +123,7 @@ const PricingCard = ({ tier, index }: { tier: PricingTier; index: number }) => {
           </ul>
           {tier.features.length > 4 && (
             <button 
+              type="button"
               onClick={(e) => {
                 e.preventDefault();
                 setIsExpanded(!isExpanded);
@@ -160,7 +161,7 @@ const PricingSection = ({ packages }: { packages: PricingTier[] }) => {
     <div className="mb-20 perspective-[2000px]">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-[1200px] mx-auto items-start relative mt-12 px-4">
         {packages.map((tier: PricingTier, index: number) => (
-          <PricingCard key={index} tier={tier} index={index} />
+          <PricingCard key={tier.id} tier={tier} index={index} />
         ))}
       </div>
     </div>

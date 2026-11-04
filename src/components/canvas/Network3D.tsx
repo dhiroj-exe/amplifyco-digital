@@ -5,75 +5,106 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { useIsMobile } from "@/hooks/use-mobile";
 
+function createSeededRandom(seed: number) {
+  let s = seed % 2147483647;
+  if (s <= 0) s += 2147483646;
+  return () => {
+    s = (s * 16807) % 2147483647;
+    return (s - 1) / 2147483646;
+  };
+}
+
+function initTunnelColors(count: number) {
+  const colors = new Float32Array(count * 3);
+  const colorA = new THREE.Color("#4f46e5"); // Indigo-600
+  const colorB = new THREE.Color("#a855f7"); // Purple-500
+  const colorC = new THREE.Color("#ffffff"); // White
+  const tempColor = new THREE.Color();
+  const random = createSeededRandom(42);
+
+  for (let i = 0; i < count; i++) {
+    // Skip position random calls to keep seed sequence aligned
+    random(); // angle
+    random(); // radius
+    random(); // z
+
+    const mix = random();
+    if (mix < 0.6) tempColor.copy(colorA);
+    else if (mix < 0.9) tempColor.copy(colorB);
+    else tempColor.copy(colorC);
+    
+    random(); // speed
+
+    tempColor.toArray(colors, i * 3);
+  }
+  return colors;
+}
+
+function initTunnelMotionData(count: number) {
+  const positions = new Float32Array(count * 3);
+  const speeds = new Float32Array(count);
+  const random = createSeededRandom(42);
+
+  for (let i = 0; i < count; i++) {
+    const angle = random() * Math.PI * 2;
+    const radius = 5 + random() * 20;
+    const z = (random() - 0.5) * 150;
+    
+    positions[i * 3] = Math.cos(angle) * radius;
+    positions[i * 3 + 1] = Math.sin(angle) * radius;
+    positions[i * 3 + 2] = z;
+
+    random(); // mix (kept in sync with color generator)
+    speeds[i] = 10 + random() * 20;
+  }
+  return { positions, speeds };
+}
+
 // A highly dynamic, forward-moving particle tunnel
 function WarpTunnel() {
   const count = 4000;
   const meshRef = useRef<THREE.InstancedMesh>(null);
-  
-  // Create a deep, long array of particles
-  const { positions, colorArray, speeds } = useMemo(() => {
-    const positions = new Float32Array(count * 3);
-    const colors = new Float32Array(count * 3);
-    const speeds = new Float32Array(count);
-    
-    const colorA = new THREE.Color("#4f46e5"); // Indigo-600
-    const colorB = new THREE.Color("#a855f7"); // Purple-500
-    const colorC = new THREE.Color("#ffffff"); // White
-    const tempColor = new THREE.Color();
+  const dummyRef = useRef<THREE.Object3D | null>(null);
+  const dataRef = useRef<{ positions: Float32Array; speeds: Float32Array } | null>(null);
 
-    for (let i = 0; i < count; i++) {
-        // Distribute in a cylinder/tunnel shape
-        const angle = Math.random() * Math.PI * 2;
-        const radius = 5 + Math.random() * 20; // Hollow center
-        const z = (Math.random() - 0.5) * 150; // Very deep Z axis
-        
-        positions[i * 3] = Math.cos(angle) * radius;
-        positions[i * 3 + 1] = Math.sin(angle) * radius;
-        positions[i * 3 + 2] = z;
-
-        // Mix colors: further out = darker, center = brighter
-        const mix = Math.random();
-        if (mix < 0.6) tempColor.copy(colorA);
-        else if (mix < 0.9) tempColor.copy(colorB);
-        else tempColor.copy(colorC);
-        
-        // Random speed for parallax feeling
-        speeds[i] = 10 + Math.random() * 20;
-
-        tempColor.toArray(colors, i * 3);
-    }
-    
-    return { positions, colorArray: colors, speeds };
-  }, [count]);
-
-  const dummy = new THREE.Object3D();
+  // Pure color array for JSX instanced attribute
+  const colorArray = useMemo(() => initTunnelColors(count), [count]);
 
   useFrame((state, delta) => {
     if (!meshRef.current) return;
+
+    if (dataRef.current == null) {
+      dataRef.current = initTunnelMotionData(count);
+    }
+    if (dummyRef.current == null) {
+      dummyRef.current = new THREE.Object3D();
+    }
+
+    const { positions, speeds } = dataRef.current;
+    const dummy = dummyRef.current;
     
     // Slowly rotate the entire tunnel
     meshRef.current.rotation.z = state.clock.elapsedTime * 0.1;
 
     // Move particles forward constantly
     for (let i = 0; i < count; i++) {
-        let x = positions[i * 3];
-        let y = positions[i * 3 + 1];
-        let z = positions[i * 3 + 2];
-        
-        // Move towards camera
-        z += speeds[i] * delta;
-        
-        // Loop back when passing camera
-        if (z > 30) {
-            z = -120; // reset far back
-        }
-        
-        // Save new position
-        positions[i * 3 + 2] = z;
-        
-        dummy.position.set(x, y, z);
-        dummy.updateMatrix();
-        meshRef.current.setMatrixAt(i, dummy.matrix);
+      const x = positions[i * 3];
+      const y = positions[i * 3 + 1];
+      let z = positions[i * 3 + 2];
+      
+      // Move towards camera
+      z += speeds[i] * delta;
+      
+      // Loop back when passing camera
+      if (z > 30) {
+        z = -120; // reset far back
+      }
+      
+      positions[i * 3 + 2] = z;
+      
+      dummy.position.set(x, y, z);
+      dummy.updateMatrix();
+      meshRef.current.setMatrixAt(i, dummy.matrix);
     }
     
     meshRef.current.instanceMatrix.needsUpdate = true;
@@ -83,8 +114,8 @@ function WarpTunnel() {
     <instancedMesh ref={meshRef} args={[undefined, undefined, count]}>
       <boxGeometry args={[0.05, 0.05, 2]}>
         <instancedBufferAttribute 
-            attach="attributes-color" 
-            args={[colorArray, 3]} 
+          attach="attributes-color" 
+          args={[colorArray, 3]} 
         />
       </boxGeometry>
       <meshBasicMaterial vertexColors toneMapped={false} transparent opacity={0.6} blending={THREE.AdditiveBlending} depthWrite={false} />

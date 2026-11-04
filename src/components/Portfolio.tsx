@@ -3,7 +3,15 @@
 import React, { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
-const projects = [
+interface ProjectItem {
+  id: number;
+  title: string;
+  category: string;
+  color: string;
+  gradient: string;
+}
+
+const projects: ProjectItem[] = [
   {
     id: 1,
     title: "Coming Soon",
@@ -25,17 +33,9 @@ const projects = [
     color: "bg-gray-900/40",
     gradient: "from-gray-500/20 to-transparent"
   }
-  // Space remaining to add new actual projects here later
-  // {
-  //   id: 4,
-  //   title: "Client Project Name",
-  //   category: "Website Development",
-  //   color: "bg-blue-900/40",
-  //   gradient: "from-blue-500/20 to-transparent"
-  // }
 ];
 
-const PortfolioCard = ({ project }: { project: Record<string, string | number> }) => {
+const PortfolioCard = ({ project }: { project: ProjectItem }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [rotateX, setRotateX] = useState(0);
   const [rotateY, setRotateY] = useState(0);
@@ -61,7 +61,7 @@ const PortfolioCard = ({ project }: { project: Record<string, string | number> }
 
   return (
     <div className="perspective-1000">
-      <motion.div
+      <div
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -117,7 +117,7 @@ const PortfolioCard = ({ project }: { project: Record<string, string | number> }
           </span>
           <h3 className="text-3xl font-bold tracking-tight text-white drop-shadow-md">{project.title}</h3>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 };

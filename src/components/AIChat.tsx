@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageSquare, X, Send } from "lucide-react";
 
@@ -19,12 +19,23 @@ export default function AIChat() {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages]);
+  }, [messages, isLoading]);
 
-  const sendMessage = async () => {
-    if (!input.trim()) return;
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
+
+  const sendMessage = useCallback(async () => {
+    if (!input.trim() || isLoading) return;
     
-    const userMsg = { role: 'user' as const, content: input };
+    const userMsg = { role: 'user' as const, content: input.trim() };
     setMessages(prev => [...prev, userMsg]);
     setInput("");
     setIsLoading(true);
@@ -35,9 +46,9 @@ export default function AIChat() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: [...messages, userMsg] })
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => null);
       
-      if (res.ok && data.content) {
+      if (res.ok && data?.content) {
         setMessages(prev => [...prev, { role: 'assistant', content: data.content }]);
       } else {
         setMessages(prev => [...prev, { role: 'assistant', content: "Error communicating with my core systems." }]);
@@ -47,12 +58,14 @@ export default function AIChat() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [input, isLoading, messages]);
 
   return (
     <>
       {/* Floating Button */}
       <motion.button 
+        type="button"
+        aria-label="Open AI Assistant"
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
         whileHover={{ scale: 1.05 }}
@@ -78,7 +91,12 @@ export default function AIChat() {
                 <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
                 <span className="text-white font-mono tracking-widest text-sm uppercase">Amplify AI</span>
               </div>
-              <button onClick={() => setIsOpen(false)} className="text-white/50 hover:text-white transition-colors">
+              <button 
+                type="button"
+                aria-label="Close AI Assistant"
+                onClick={() => setIsOpen(false)} 
+                className="text-white/50 hover:text-white transition-colors"
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -109,11 +127,22 @@ export default function AIChat() {
                 type="text" 
                 value={input}
                 onChange={e => setInput(e.target.value)}
-                onKeyDown={e => e.key === 'Enter' && sendMessage()}
+                onKeyDown={e => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                  }
+                }}
                 placeholder="Ask about our services..."
                 className="flex-1 bg-transparent text-white text-sm focus:outline-none placeholder:text-white/30 px-2"
               />
-              <button onClick={sendMessage} disabled={!input.trim() || isLoading} className="p-2 text-white/50 hover:text-white disabled:opacity-50 transition-colors">
+              <button 
+                type="button"
+                aria-label="Send message"
+                onClick={sendMessage} 
+                disabled={!input.trim() || isLoading} 
+                className="p-2 text-white/50 hover:text-white disabled:opacity-50 transition-colors"
+              >
                 <Send className="w-5 h-5" />
               </button>
             </div>

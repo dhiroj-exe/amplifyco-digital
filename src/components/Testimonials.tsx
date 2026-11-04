@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 
 // Expand testimonials to make the slider more impressive
@@ -41,33 +41,25 @@ const testimonials = [
     avatar: "-",
     company: "Stay Tuned"
   }
-  // Add new reviews here once we get them:
-  // {
-  //   name: "John Doe",
-  //   role: "CEO",
-  //   quote: "Amazing work, highly recommended.",
-  //   avatar: "J",
-  //   company: "Acme Corp"
-  // }
 ];
 
 export default function Testimonials() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const nextTestimonial = () => {
+  const nextTestimonial = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-  };
+  }, []);
 
-  const prevTestimonial = () => {
+  const prevTestimonial = useCallback(() => {
     setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+      nextTestimonial();
     }, 4500);
     return () => clearInterval(timer);
-  }, []);
+  }, [currentIndex, nextTestimonial]);
 
   return (
     <section className="py-24 bg-[#0B0B0B] border-t border-white/5 relative overflow-hidden">
@@ -124,7 +116,7 @@ export default function Testimonials() {
                 drag="x"
                 dragConstraints={{ left: 0, right: 0 }}
                 dragElastic={0.2}
-                onDragEnd={(e, { offset, velocity }) => {
+                onDragEnd={(_e, { offset }) => {
                   const swipe = offset.x;
                   if (swipe < -50) nextTestimonial();
                   else if (swipe > 50) prevTestimonial();
@@ -153,12 +145,16 @@ export default function Testimonials() {
           {/* Navigation Controls */}
           <div className="absolute -bottom-12 md:bottom-auto md:top-1/2 md:-translate-y-1/2 left-0 right-0 flex justify-between px-4 z-50 pointer-events-none">
             <button 
+              type="button"
+              aria-label="Previous testimonial"
               onClick={prevTestimonial}
               className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white backdrop-blur-md hover:bg-white/10 hover:scale-110 active:scale-95 transition-all pointer-events-auto shadow-lg"
             >
               <ChevronLeft className="w-6 h-6" />
             </button>
             <button 
+              type="button"
+              aria-label="Next testimonial"
               onClick={nextTestimonial}
               className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white backdrop-blur-md hover:bg-white/10 hover:scale-110 active:scale-95 transition-all pointer-events-auto shadow-lg"
             >

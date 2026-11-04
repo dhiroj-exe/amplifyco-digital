@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useEffect } from "react";
 import { motion, useScroll, AnimatePresence } from "framer-motion";
 import { ArrowRight, Sparkles, Target, Zap, ChevronRight, ShieldCheck, Layers, ArrowUpRight, X } from "lucide-react";
 import Link from "next/link";
@@ -137,7 +137,13 @@ export default function PackageDetailClient({ pkg }: { pkg: PackageData }) {
            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
              <h1 className="text-6xl md:text-8xl font-black tracking-tighter text-white mb-8 leading-none drop-shadow-2xl">
                <span className="block text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-500">
-                 {pkg.name.split(' ').map((word: string, i: number, arr: string[]) => i === arr.length - 1 ? <span key={i} className="text-indigo-400">{word}</span> : word + ' ' )}
+                 {pkg.name.split(' ').map((word: string, i: number, arr: string[]) => 
+                   i === arr.length - 1 ? (
+                     <span key={i} className="text-indigo-400">{word}</span>
+                   ) : (
+                     <React.Fragment key={i}>{word} </React.Fragment>
+                   )
+                 )}
                </span>
              </h1>
 
@@ -279,6 +285,16 @@ export default function PackageDetailClient({ pkg }: { pkg: PackageData }) {
 }
 
 function FeatureModal({ feature, onClose }: { feature: { id: string, title: string, isHighlight: boolean }, onClose: () => void }) {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
   return (
     <>
       <motion.div 
@@ -303,6 +319,8 @@ function FeatureModal({ feature, onClose }: { feature: { id: string, title: stri
           <div className="absolute inset-0 bg-[url('https://transparenttextures.com/patterns/cubes.png')] opacity-[0.03] pointer-events-none" />
           
           <button 
+            type="button"
+            aria-label="Close feature details"
             onClick={onClose}
             className="absolute top-8 right-8 w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-colors z-20 group"
           >

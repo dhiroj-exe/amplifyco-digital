@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Button } from "./ui/button";
+import { buttonVariants } from "./ui/button";
+import { cn } from "@/lib/utils";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 
@@ -39,12 +40,18 @@ export default function Hero() {
             AmplifyCO.digital helps businesses grow online with websites, reels, social media content, and modern marketing strategies.
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <Button size="lg" className="rounded-full bg-white text-black hover:bg-gray-200 h-14 px-8 text-lg w-full sm:w-auto transition-transform hover:scale-105 active:scale-95">
-              <Link href="/pricing" className="w-full text-center">View Packages</Link>
-            </Button>
-            <Button size="lg" variant="outline" className="rounded-full border-white/20 hover:bg-white/10 text-white backdrop-blur-md h-14 px-8 text-lg w-full sm:w-auto transition-transform hover:scale-105 active:scale-95">
-              <Link href="/contact" className="w-full text-center">Start Your Project</Link>
-            </Button>
+            <Link 
+              href="/pricing" 
+              className={cn(buttonVariants({ size: "lg" }), "rounded-full bg-white text-black hover:bg-gray-200 h-14 px-8 text-lg w-full sm:w-auto transition-transform hover:scale-105 active:scale-95 text-center")}
+            >
+              View Packages
+            </Link>
+            <Link 
+              href="/contact" 
+              className={cn(buttonVariants({ size: "lg", variant: "outline" }), "rounded-full border-white/20 hover:bg-white/10 text-white backdrop-blur-md h-14 px-8 text-lg w-full sm:w-auto transition-transform hover:scale-105 active:scale-95 text-center")}
+            >
+              Start Your Project
+            </Link>
           </div>
         </motion.div>
       </div>

@@ -16,11 +16,23 @@ export async function POST(request: Request) {
 
     // Security Enhancement: Input validation and length limits
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (typeof email !== 'string' || !emailRegex.test(email) || email.length > 254) {
+    if (typeof email !== 'string' || !emailRegex.test(email.trim()) || email.length > 254) {
       return NextResponse.json({ error: 'Invalid email format or length.' }, { status: 400 });
     }
-    if (typeof name !== 'string' || name.length > 100) {
+    if (typeof name !== 'string' || name.trim().length === 0 || name.length > 100) {
       return NextResponse.json({ error: 'Invalid name format or length.' }, { status: 400 });
+    }
+    if (phone && (typeof phone !== 'string' || phone.length > 50)) {
+      return NextResponse.json({ error: 'Invalid phone format or length.' }, { status: 400 });
+    }
+    if (businessName && (typeof businessName !== 'string' || businessName.length > 100)) {
+      return NextResponse.json({ error: 'Business name exceeds maximum length.' }, { status: 400 });
+    }
+    if (serviceInterested && (typeof serviceInterested !== 'string' || serviceInterested.length > 100)) {
+      return NextResponse.json({ error: 'Service interest exceeds maximum length.' }, { status: 400 });
+    }
+    if (subject && (typeof subject !== 'string' || subject.length > 100)) {
+      return NextResponse.json({ error: 'Subject exceeds maximum length.' }, { status: 400 });
     }
     if (message && (typeof message !== 'string' || message.length > 2000)) {
       return NextResponse.json({ error: 'Message exceeds maximum length.' }, { status: 400 });
@@ -36,12 +48,12 @@ export async function POST(request: Request) {
       .from('leads')
       .insert([
         {
-          name,
-          email,
-          phone: phone || null,
-          business_name: businessName || null,
-          service_interested: serviceInterested || subject || null,
-          message: message || null,
+          name: name.trim(),
+          email: email.trim().toLowerCase(),
+          phone: phone ? phone.trim() : null,
+          business_name: businessName ? businessName.trim() : null,
+          service_interested: (serviceInterested || subject || '').trim() || null,
+          message: message ? message.trim() : null,
         },
       ])
       .select();

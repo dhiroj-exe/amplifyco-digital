@@ -2,11 +2,22 @@
 
 import { motion } from "framer-motion";
 import React, { useRef, useState } from "react";
-
+import Image from "next/image";
 import Link from "next/link";
 import { Twitter, Linkedin, Instagram, Eye, Sparkles, Zap } from "lucide-react";
 
-const founders = [
+interface Founder {
+  name: string;
+  role: string;
+  image: string;
+  color: string;
+  intro: string;
+  bio: string;
+  social: { twitter: string; linkedin: string; instagram: string };
+  skills: string[];
+}
+
+const founders: Founder[] = [
   {
     name: "Kumar Arav Routray",
     role: "Co-Founder · Growth Lead",
@@ -39,8 +50,9 @@ const founders = [
   },
 ];
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const FounderCard = ({ founder, index }: { founder: Record<string, any>; index: number }) => {
+const MotionLink = motion.create(Link);
+
+const FounderCard = ({ founder, index }: { founder: Founder; index: number }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [rotateX, setRotateX] = useState(0);
   const [rotateY, setRotateY] = useState(0);
@@ -120,11 +132,13 @@ const FounderCard = ({ founder, index }: { founder: Record<string, any>; index: 
             className="absolute -top-24 left-1/2 -translate-x-1/2 w-52 h-68 rounded-3xl overflow-hidden border border-white/20 shadow-[0_30px_60px_rgba(0,0,0,0.8)] group-hover:-translate-y-10 group-hover:scale-110 transition-all duration-[0.8s] cubic-bezier(0.34,1.56,0.64,1) z-30 origin-bottom"
             style={{ transform: "translateZ(100px) translateX(-50%)" }}
           >
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80 z-10 opacity-100 group-hover:opacity-0 transition-opacity duration-700" />
-            <img
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/80 z-10 opacity-100 group-hover:opacity-0 transition-opacity duration-700 pointer-events-none" />
+            <Image
               src={founder.image}
               alt={founder.name}
-              className="w-full h-full object-cover saturate-50 contrast-125 group-hover:saturate-150 transition-all duration-700"
+              fill
+              sizes="208px"
+              className="object-cover saturate-50 contrast-125 group-hover:saturate-150 transition-all duration-700"
             />
           </div>
 
@@ -142,7 +156,7 @@ const FounderCard = ({ founder, index }: { founder: Record<string, any>; index: 
               </p>
             </div>
 
-            {/* NEW: Skills / Core Focus Pills */}
+            {/* Skills / Core Focus Pills */}
             <div className="flex flex-wrap justify-center gap-2 mb-4 px-2">
               {founder.skills.map((skill: string, idx: number) => (
                 <span key={idx} className="text-[10px] uppercase font-bold tracking-wider text-gray-300 bg-black/40 border border-white/10 px-2 py-1 rounded-md backdrop-blur-md">
@@ -177,10 +191,13 @@ const FounderCard = ({ founder, index }: { founder: Record<string, any>; index: 
 
           <div className="relative z-10 w-full flex justify-between items-start" style={{ transform: "translateZ(40px)" }}>
             <div>
-              <h3 className="text-3xl font-black text-white">{founder.name.split(' ')[0]}<span className="text-gray-600 block">{founder.name.split(' ')[1]}</span></h3>
+              <h3 className="text-3xl font-black text-white">
+                {founder.name.split(' ')[0]}
+                <span className="text-gray-600 block">{founder.name.split(' ').slice(1).join(' ')}</span>
+              </h3>
             </div>
-            <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-white/10 shadow-lg">
-              <img src={founder.image} alt={founder.name} className="w-full h-full object-cover" />
+            <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-white/10 shadow-lg relative">
+              <Image src={founder.image} alt={founder.name} fill sizes="64px" className="object-cover" />
             </div>
           </div>
 
@@ -278,7 +295,7 @@ export default function AboutPage() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-32">
           {founders.map((founder, index) => (
-            <FounderCard key={index} founder={founder} index={index} />
+            <FounderCard key={founder.name} founder={founder} index={index} />
           ))}
         </div>
 
@@ -389,7 +406,7 @@ export default function AboutPage() {
               Stop settling for mediocrity. Join the ambitious founders who trust us to architect their digital dominance.
             </p>
             
-            <motion.a 
+            <MotionLink 
               href="/contact"
               whileHover={{ scale: 1.05, y: -5 }}
               whileTap={{ scale: 0.95 }}
@@ -400,7 +417,7 @@ export default function AboutPage() {
                 Book a Strategy Call
                 <svg className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
               </span>
-            </motion.a>
+            </MotionLink>
           </div>
         </motion.div>
       </div>

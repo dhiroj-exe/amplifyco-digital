@@ -6,16 +6,20 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useState, useEffect } from "react";
 import { getPackageById } from "@/lib/pricing";
 
-function ContactForm() {
-  const searchParams = useSearchParams();
-  const packageParam = searchParams.get('package');
+function ContactForm({ packageParam }: { packageParam: string | null }) {
   const activePackage = packageParam ? getPackageById(packageParam) : null;
   const packageName = activePackage ? activePackage.name : packageParam;
-
   const defaultSubject = packageName ? `Inquiry: ${packageName}` : "";
 
-  const [formValues, setFormValues] = useState({ name: '', email: '', phone: '', subject: defaultSubject, message: '' });
+  const [formValues, setFormValues] = useState({ 
+    name: '', 
+    email: '', 
+    phone: '', 
+    subject: defaultSubject, 
+    message: '' 
+  });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState<string>('');
   const [focusedField, setFocusedField] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -23,6 +27,7 @@ function ContactForm() {
     if (!formValues.name || !formValues.email) return;
 
     setStatus('loading');
+    setErrorMessage('');
     try {
       const res = await fetch('/api/lead', {
         method: 'POST',
@@ -36,15 +41,19 @@ function ContactForm() {
         })
       });
 
+      const data = await res.json().catch(() => null);
+
       if (res.ok) {
         setStatus('success');
         setFormValues({ name: '', email: '', phone: '', subject: defaultSubject, message: '' });
       } else {
         setStatus('error');
+        setErrorMessage(data?.error || 'An error occurred. Please try again or contact us directly.');
       }
     } catch (error) {
       console.error(error);
       setStatus('error');
+      setErrorMessage('A network error occurred. Please try again.');
     }
   };
 
@@ -151,7 +160,7 @@ function ContactForm() {
         
         {status === 'error' && (
           <motion.p initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className="absolute -bottom-8 left-0 text-red-400 text-sm w-full text-center">
-             An error occurred. Please try again or contact us directly.
+             {errorMessage || 'An error occurred. Please try again or contact us directly.'}
           </motion.p>
         )}
         {status === 'success' && (
@@ -162,6 +171,12 @@ function ContactForm() {
       </div>
     </motion.form>
   );
+}
+
+function ContactFormWrapper() {
+  const searchParams = useSearchParams();
+  const packageParam = searchParams.get('package');
+  return <ContactForm key={packageParam || 'default'} packageParam={packageParam} />;
 }
 
 export default function ContactPage() {
@@ -213,7 +228,7 @@ export default function ContactPage() {
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-6">
             <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-            <span className="text-xs uppercase tracking-widest text-white/70">Let's Connect</span>
+            <span className="text-xs uppercase tracking-widest text-white/70">Let&apos;s Connect</span>
           </div>
           <h1 className="text-5xl md:text-7xl font-sans font-light tracking-tight text-white mb-6">
             Get in <span className="font-semibold">Touch.</span>
@@ -231,7 +246,7 @@ export default function ContactPage() {
           transition={{ duration: 0.8, delay: 0.1 }}
           className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl mb-16"
         >
-          <a href="mailto:hello@amplifyco.digital" className="flex flex-col items-center justify-center p-8 rounded-2xl border border-white/10 bg-black/40 backdrop-blur-md hover:border-white/30 hover:bg-white/5 transition-all duration-300 group">
+          <a href="mailto:amplifycodigital@gmail.com" className="flex flex-col items-center justify-center p-8 rounded-2xl border border-white/10 bg-black/40 backdrop-blur-md hover:border-white/30 hover:bg-white/5 transition-all duration-300 group">
             <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-white text-white group-hover:text-black transition-all">
               <Mail className="w-5 h-5" />
             </div>
@@ -259,7 +274,7 @@ export default function ContactPage() {
 
         {/* The Form */}
         <Suspense fallback={<div className="h-96 w-full flex items-center justify-center text-white/30 font-light tracking-widest uppercase">Loading Interface...</div>}>
-          <ContactForm />
+          <ContactFormWrapper />
         </Suspense>
 
       </div>

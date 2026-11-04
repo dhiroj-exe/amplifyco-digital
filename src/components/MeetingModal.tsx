@@ -1,31 +1,54 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Calendar } from "lucide-react";
 
 export default function MeetingModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [formValues, setFormValues] = useState({ name: '', email: '', phone: '', preferredTime: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const handleClose = () => {
+    setStatus('idle');
+    setErrorMessage('');
+    onClose();
+  };
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        handleClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formValues.name || !formValues.email || !formValues.preferredTime) return;
 
     setStatus('loading');
+    setErrorMessage('');
     try {
       const res = await fetch('/api/meeting', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formValues)
       });
+      const data = await res.json().catch(() => null);
       if (res.ok) {
         setStatus('success');
+        setFormValues({ name: '', email: '', phone: '', preferredTime: '', message: '' });
       } else {
         setStatus('error');
+        setErrorMessage(data?.error || 'Error sending request.');
       }
     } catch {
       setStatus('error');
+      setErrorMessage('A network error occurred. Please try again.');
     }
   };
 
@@ -36,16 +59,20 @@ export default function MeetingModal({ isOpen, onClose }: { isOpen: boolean; onC
           initial={{ opacity: 0 }} 
           animate={{ opacity: 1 }} 
           exit={{ opacity: 0 }}
+          onClick={handleClose}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4"
         >
           <motion.div 
             initial={{ scale: 0.95, y: 20 }} 
             animate={{ scale: 1, y: 0 }} 
             exit={{ scale: 0.95, y: 20 }}
+            onClick={(e) => e.stopPropagation()}
             className="bg-[#0f0f0f] border border-white/10 rounded-2xl w-full max-w-lg overflow-hidden relative"
           >
             <button 
-              onClick={onClose} 
+              type="button"
+              aria-label="Close meeting modal"
+              onClick={handleClose} 
               className="absolute top-4 right-4 text-white/50 hover:text-white transition-colors"
             >
               <X className="w-6 h-6" />
@@ -117,7 +144,7 @@ export default function MeetingModal({ isOpen, onClose }: { isOpen: boolean; onC
                   >
                     {status === 'loading' ? 'Sending...' : 'Request Meeting'}
                   </button>
-                  {status === 'error' && <p className="text-red-500 text-sm mt-2">Error sending request.</p>}
+                  {status === 'error' && <p className="text-red-500 text-sm mt-2">{errorMessage || 'Error sending request.'}</p>}
                 </form>
               )}
             </div>

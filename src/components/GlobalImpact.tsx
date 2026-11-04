@@ -1,9 +1,15 @@
 "use client";
 
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { Play, Sparkles, Layers } from "lucide-react";
+import { useIsMobile } from "@/hooks/use-mobile";
+
+const emptySubscribe = () => () => {};
+function useIsMounted() {
+  return useSyncExternalStore(emptySubscribe, () => true, () => false);
+}
 
 const FlowingCanvas = dynamic(() => import("@/components/canvas/Network3D"), {
   ssr: false,
@@ -142,16 +148,8 @@ function ElementCardMobile({ el, index }: { el: typeof elements[0], index: numbe
 
 export default function GlobalImpact() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
+  const mounted = useIsMounted();
+  const isMobile = useIsMobile();
 
   // Shared scroll progress
   const { scrollYProgress } = useScroll({

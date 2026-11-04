@@ -64,12 +64,18 @@ function SocialNode({ data }: SocialNodeProps) {
   const meshRef = useRef<THREE.Mesh>(null);
   const [hovered, setHovered] = useState(false);
   
-  const [floatingOffsets] = useState(() => ({
-    xOffset: Math.random() * Math.PI * 2,
-    yOffset: Math.random() * Math.PI * 2,
-    zOffset: Math.random() * Math.PI * 2,
-    speed: 0.5 + Math.random() * 0.5
-  }));
+  const floatingOffsets = useMemo(() => ({
+    xOffset: (data.delay * 5 + 1.2) % (Math.PI * 2),
+    yOffset: (data.delay * 7 + 2.5) % (Math.PI * 2),
+    zOffset: (data.delay * 9 + 3.8) % (Math.PI * 2),
+    speed: 0.5 + ((data.delay * 3) % 0.5)
+  }), [data.delay]);
+
+  useEffect(() => {
+    return () => {
+      document.body.style.cursor = 'auto';
+    };
+  }, []);
   
   useFrame((state) => {
     if (!meshRef.current) return;
@@ -105,7 +111,7 @@ function SocialNode({ data }: SocialNodeProps) {
           document.body.style.cursor = 'auto';
         }}
         onClick={() => {
-          window.open(data.url, '_blank');
+          window.open(data.url, '_blank', 'noopener,noreferrer');
         }}
       >
         <RoundedBox args={[1.5, 1.5, 0.3]} radius={0.3} smoothness={4}>
@@ -147,16 +153,17 @@ function AmbientParticles() {
   const particlesCount = 100;
   const dummy = useMemo(() => new THREE.Object3D(), []);
   
-  const [particles] = useState(() => {
+  const particles = useMemo(() => {
     const temp = [];
     for (let i = 0; i < particlesCount; i++) {
-        const x = (Math.random() - 0.5) * 15;
-        const y = (Math.random() - 0.5) * 15;
-        const z = (Math.random() - 0.5) * 10 - 5;
+        // Deterministic pseudo-random distribution
+        const x = (((i * 73) % 100) / 100 - 0.5) * 15;
+        const y = (((i * 37) % 100) / 100 - 0.5) * 15;
+        const z = (((i * 19) % 100) / 100 - 0.5) * 10 - 5;
         temp.push({ x, y, z });
     }
     return temp;
-  });
+  }, [particlesCount]);
 
   useFrame((state) => {
     if (!meshRef.current) return;
