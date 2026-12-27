@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Encode_Sans_Expanded, JetBrains_Mono, Cinzel } from "next/font/google";
+import { Inter, Marcellus, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import { SinglePageProvider } from "@/components/SinglePageContext";
@@ -15,24 +15,21 @@ import BrowserTabExperience from "@/components/BrowserTabExperience";
 const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const encodeExpanded = Encode_Sans_Expanded({
+const marcellus = Marcellus({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["200", "300", "400", "600", "700", "800"],
+  weight: "400",
+  display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
   weight: ["300", "400", "500"],
-});
-
-const cinzel = Cinzel({
-  variable: "--font-casamomo",
-  subsets: ["latin"],
-  weight: ["600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -60,7 +57,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark" style={{ colorScheme: "dark" }}>
       <body
-        className={`${inter.variable} ${encodeExpanded.variable} ${jetbrainsMono.variable} ${cinzel.variable} font-sans antialiased overflow-x-clip bg-[#09090B] text-[#EDEBE6]`}
+        className={`${inter.variable} ${marcellus.variable} ${jetbrainsMono.variable} font-sans antialiased overflow-x-clip bg-[#09090B] text-[#EDEBE6]`}
       >
         <SmoothScrollProvider>
           <SinglePageProvider>

@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Instagram, Mail, MapPin, Phone } from "lucide-react";
+import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { getPackageById } from "@/lib/pricing";
 import { useSinglePage } from "@/components/SinglePageContext";
+import DeltaButton from "@/components/ui/DeltaButton";
+import RevealDisplayText from "@/components/motion/RevealDisplayText";
 
 function ContactForm({
   packageName,
@@ -155,20 +157,20 @@ function ContactForm({
         />
       </div>
 
-      <button
+      <DeltaButton
         type="submit"
         disabled={status === "loading"}
-        className="w-full h-13 rounded-full bg-[#EDEBE6] text-[#09090B] hover:bg-[#3B82F6] hover:text-[#EDEBE6] text-xs font-mono font-medium uppercase tracking-[0.16em] flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+        fullWidth
+        size="lg"
+        variant="primary"
+        icon="arrowRight"
       >
-        <span>
-          {status === "loading"
-            ? "Sending Inquiry..."
-            : status === "success"
-            ? "Inquiry Sent Successfully"
-            : "Submit Project Inquiry"}
-        </span>
-        <ArrowRight className="w-4 h-4" />
-      </button>
+        {status === "loading"
+          ? "Sending Inquiry..."
+          : status === "success"
+          ? "Inquiry Sent Successfully"
+          : "Submit Project Inquiry"}
+      </DeltaButton>
 
       {status === "error" && (
         <p className="text-red-400 text-xs text-center pt-1">
@@ -207,14 +209,16 @@ export default function ContactSection() {
         <div className="pb-12 border-b border-[#EDEBE6]/12 mb-14 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div>
             <p className="text-[11px] font-mono uppercase tracking-[0.24em] text-[#3B82F6] mb-4">
-              (09) — CONTACT STUDIO
+              (08) — CONTACT STUDIO
             </p>
-            <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-[-0.04em] leading-[0.92]">
-              START YOUR
-              <span className="block font-extralight text-[#EDEBE6]/75">
-                PROJECT.
-              </span>
-            </h2>
+            <RevealDisplayText
+              as="h2"
+              lines={[
+                { text: "START YOUR" },
+                { text: "PROJECT.", className: "text-[#EDEBE6]/76" },
+              ]}
+              className="text-4xl sm:text-6xl lg:text-[5.25rem] uppercase tracking-[-0.015em] leading-[0.96]"
+            />
           </div>
           <p className="text-sm sm:text-base text-[#8C8B86] font-light max-w-md leading-relaxed">
             Reach AmplifyCO.digital directly or submit your project brief for a custom website, marketing campaign, or AmplifyFlow setup.

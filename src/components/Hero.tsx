@@ -3,11 +3,12 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { useMotionTier } from "@/hooks/use-motion-capability";
 import { useSinglePage } from "@/components/SinglePageContext";
 import FoldText from "@/components/motion/FoldText";
 import { hasLandingIntroPlayed } from "@/components/motion/LandingIntroOverlay";
+import DeltaButton from "@/components/ui/DeltaButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,14 +17,13 @@ export default function Hero() {
   const { scrollToSection } = useSinglePage();
   const sectionRef = useRef<HTMLElement>(null);
   const ambientGlowRef = useRef<HTMLDivElement>(null);
-  const eyebrowRef = useRef<HTMLDivElement>(null);
   const headlineWrapRef = useRef<HTMLDivElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
   const ctaWrapRef = useRef<HTMLDivElement>(null);
   const scrollCueRef = useRef<HTMLButtonElement>(null);
 
   const waitForIntro = motionTier !== "reduced" && !hasLandingIntroPlayed();
-  const heroBaseDelay = motionTier === "reduced" ? 0 : waitForIntro ? 2.55 : 0.08;
+  const heroBaseDelay = motionTier === "reduced" ? 0 : waitForIntro ? 2.85 : 0.08;
   const isFull = motionTier === "full";
 
   // Supporting Hero reveal synced right after the landing intro opens + lightweight ScrollTrigger exit
@@ -32,22 +32,9 @@ export default function Hero() {
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
-        delay: waitForIntro ? 2.48 : 0,
+        delay: waitForIntro ? 2.78 : 0,
         defaults: { ease: "power3.out" },
       });
-
-      if (eyebrowRef.current) {
-        tl.from(
-          eyebrowRef.current,
-          {
-            y: 12,
-            opacity: 0,
-            duration: isFull ? 0.85 : 0.55,
-            clearProps: "transform,opacity",
-          },
-          0
-        );
-      }
 
       if (descRef.current) {
         tl.from(
@@ -136,57 +123,49 @@ export default function Hero() {
         ref={headlineWrapRef}
         className="max-w-6xl w-full mx-auto relative z-10 text-center flex flex-col items-center my-auto py-8"
       >
-        <div
-          ref={eyebrowRef}
-          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#EDEBE6]/12 bg-[#111216]/90 text-[11px] font-mono uppercase tracking-[0.22em] text-[#EDEBE6]/85 mb-8"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6]" />
-          <span>AmplifyCO.digital</span>
-        </div>
-
-        <h1 className="font-display uppercase tracking-[-0.04em] leading-[0.95] text-[#EDEBE6] select-none max-w-5xl mx-auto flex flex-col items-center">
+        <h1 className="font-display font-normal uppercase tracking-[-0.015em] leading-[1.0] text-[#EDEBE6] select-none max-w-6xl mx-auto flex flex-col items-center">
           <FoldText
             text="TURN YOUR BUSINESS"
             foldStyle="paper"
-            splitBy={isFull ? "char" : "word"}
+            splitBy={motionTier === "reduced" ? "word" : "char"}
             hinge="top"
             trigger="mount"
             delay={heroBaseDelay}
             foldAngle={92}
             duration={isFull ? 0.9 : 0.7}
-            stagger={isFull ? 0.055 : 0.08}
+            stagger={isFull ? 0.052 : 0.036}
             staggerFrom="start"
             ease="power3.out"
             hoverRefold={isFull}
             refoldRadius={140}
             refoldAngle={42}
             perspective={700}
-            creaseShading={isFull ? 0.45 : 0}
-            fontSize="clamp(2.35rem, 7.2vw, 7.25rem)"
-            fontWeight={700}
+            creaseShading={isFull ? 0.42 : 0}
+            fontSize="clamp(2.5rem, 7.6vw, 7.75rem)"
+            fontWeight={400}
             className="text-center"
           />
           <FoldText
             text="INTO A BRAND."
             foldStyle="paper"
-            splitBy={isFull ? "char" : "word"}
+            splitBy={motionTier === "reduced" ? "word" : "char"}
             hinge="top"
             trigger="mount"
             delay={heroBaseDelay + 0.3}
             foldAngle={92}
             duration={isFull ? 0.9 : 0.7}
-            stagger={isFull ? 0.06 : 0.08}
+            stagger={isFull ? 0.056 : 0.04}
             staggerFrom="start"
             ease="power3.out"
             hoverRefold={isFull}
             refoldRadius={140}
             refoldAngle={42}
             perspective={700}
-            creaseShading={isFull ? 0.45 : 0}
-            fontSize="clamp(2.35rem, 7.2vw, 7.25rem)"
-            fontWeight={300}
-            color="rgba(237, 235, 230, 0.92)"
-            className="text-center mt-1"
+            creaseShading={isFull ? 0.42 : 0}
+            fontSize="clamp(2.5rem, 7.6vw, 7.75rem)"
+            fontWeight={400}
+            color="rgba(237, 235, 230, 0.8)"
+            className="text-center mt-1.5"
           />
         </h1>
 
@@ -201,21 +180,23 @@ export default function Hero() {
           ref={ctaWrapRef}
           className="mt-9 sm:mt-10 flex flex-wrap items-center justify-center gap-4"
         >
-          <button
-            type="button"
+          <DeltaButton
+            size="lg"
+            variant="primary"
+            icon="arrowRight"
             onClick={() => scrollToSection("contact")}
-            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#EDEBE6] text-[#09090B] text-xs font-mono font-medium uppercase tracking-[0.16em] hover:bg-[#3B82F6] hover:text-[#EDEBE6] transition-colors shadow-[0_10px_28px_rgba(0,0,0,0.4)] cursor-pointer"
+            className="shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
           >
-            <span>Start Your Project</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
+            Start Your Project
+          </DeltaButton>
+          <DeltaButton
+            size="lg"
+            variant="secondary"
+            icon="arrowRight"
             onClick={() => scrollToSection("our-work")}
-            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-[#EDEBE6]/22 bg-[#111216]/90 text-xs font-mono uppercase tracking-[0.16em] text-[#EDEBE6] hover:border-[#3B82F6] hover:bg-[#17181d] transition-colors cursor-pointer"
           >
-            <span>Explore Our Work</span>
-          </button>
+            Explore Our Work
+          </DeltaButton>
         </div>
       </div>
 

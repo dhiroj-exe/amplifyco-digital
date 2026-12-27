@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Calendar } from "lucide-react";
+import DeltaButton from "./ui/DeltaButton";
 
 export default function MeetingModal({
   isOpen,
@@ -90,7 +91,7 @@ export default function MeetingModal({
             <div className="p-7 sm:p-8">
               <div className="flex items-center gap-3 mb-6">
                 <Calendar className="w-5 h-5 text-[#3B82F6]" />
-                <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-[#EDEBE6]">
+                <h2 className="font-sans text-2xl font-bold tracking-[-0.03em] text-[#EDEBE6]">
                   LET&apos;S TALK
                 </h2>
               </div>
@@ -167,13 +168,16 @@ export default function MeetingModal({
                       className="w-full bg-[#09090B] border border-[#EDEBE6]/15 rounded-lg p-3 text-sm text-[#EDEBE6] focus:outline-none focus:border-[#3B82F6] resize-none h-20"
                     />
                   </div>
-                  <button
+                  <DeltaButton
                     type="submit"
                     disabled={status === "loading"}
-                    className="w-full py-3.5 rounded-full bg-[#EDEBE6] text-[#09090B] text-xs font-mono font-medium uppercase tracking-[0.18em] hover:bg-[#3B82F6] hover:text-[#EDEBE6] disabled:opacity-50 transition-colors cursor-pointer"
+                    fullWidth
+                    size="md"
+                    variant="primary"
+                    icon="arrowRight"
                   >
                     {status === "loading" ? "Sending..." : "Request Meeting"}
-                  </button>
+                  </DeltaButton>
                   {status === "error" && (
                     <p className="text-red-400 text-xs mt-2">
                       {errorMessage || "Error sending request."}

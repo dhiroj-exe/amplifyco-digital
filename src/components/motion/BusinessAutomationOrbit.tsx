@@ -9,7 +9,6 @@ import {
   type MotionValue,
 } from "framer-motion";
 import {
-  ArrowRight,
   BarChart3,
   Bot,
   CalendarCheck2,
@@ -21,6 +20,8 @@ import {
 } from "lucide-react";
 import { useMotionTier } from "@/hooks/use-motion-capability";
 import { cn } from "@/lib/utils";
+import DeltaButton from "@/components/ui/DeltaButton";
+import RevealDisplayText from "@/components/motion/RevealDisplayText";
 
 interface AutomationOrbItem {
   id: string;
@@ -376,27 +377,30 @@ export default function BusinessAutomationOrbit() {
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="text-center max-w-2xl mx-auto pt-4 space-y-6"
         >
-          <h2 className="font-display text-3xl sm:text-5xl md:text-[3.4rem] font-bold tracking-[-0.04em] leading-[0.98] text-[#EDEBE6]">
-            Automate the work.
-            <span className="block font-extralight text-[#EDEBE6]/80 mt-1">
-              Accelerate your growth.
-            </span>
-          </h2>
+          <RevealDisplayText
+            as="h2"
+            lines={[
+              { text: "Automate the work." },
+              { text: "Accelerate your growth.", className: "text-[#EDEBE6]/80" },
+            ]}
+            className="text-4xl sm:text-5xl md:text-[3.7rem] tracking-[-0.015em] leading-[1.02] text-[#EDEBE6]"
+          />
 
           <p className="text-sm sm:text-base md:text-lg text-[#8C8B86] font-light leading-relaxed max-w-xl mx-auto">
             From appointment bookings to customer communication, we automate repetitive tasks so you can focus on growing your business.
           </p>
 
-          <div className="pt-2">
-            <a
+          <div className="pt-2 flex justify-center">
+            <DeltaButton
               href="https://flow.amplifycodigital.online"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#EDEBE6] text-[#09090B] text-xs font-mono font-medium uppercase tracking-[0.16em] hover:bg-[#3B82F6] hover:text-[#EDEBE6] transition-colors shadow-[0_14px_36px_rgba(0,0,0,0.45)] cursor-pointer"
+              external
+              size="lg"
+              variant="primary"
+              icon="arrowRight"
+              className="shadow-[0_14px_36px_rgba(0,0,0,0.45)]"
             >
-              <span>Explore Business Automation</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
+              Explore Business Automation
+            </DeltaButton>
           </div>
         </motion.div>
       </div>

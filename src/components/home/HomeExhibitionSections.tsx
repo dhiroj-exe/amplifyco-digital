@@ -8,6 +8,7 @@ import { AuroraTextEffect } from "@/components/lightswind/aurora-text-effect";
 import ClientPortfolioShowcase from "@/components/sections/ClientPortfolioShowcase";
 import ServiceStackSection from "@/components/motion/ServiceStackSection";
 import BusinessAutomationOrbit from "@/components/motion/BusinessAutomationOrbit";
+import AmplifyManifestoBook from "@/components/motion/AmplifyManifestoBook";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -44,7 +45,7 @@ export default function HomeExhibitionSections() {
       {/* (01) — ABOUT AMPLIFYCO.DIGITAL */}
       <section
         id="agency-overview"
-        className="py-24 sm:py-32 md:py-40 px-5 sm:px-8 md:px-12"
+        className="pt-24 sm:pt-32 md:pt-36 pb-12 px-5 sm:px-8 md:px-12"
       >
         <div className="max-w-[1440px] mx-auto">
           <p className="text-[11px] font-mono uppercase tracking-[0.24em] text-[#3B82F6] mb-6 sm:mb-8">
@@ -54,8 +55,8 @@ export default function HomeExhibitionSections() {
           <AuroraTextEffect
             text="STAND OUT WITH CLARITY."
             transparentBackdrop
-            fontSize="clamp(2.4rem, 7.2vw, 6.25rem)"
-            textClassName="font-display uppercase tracking-[-0.045em] leading-[0.94] text-left"
+            fontSize="clamp(2.55rem, 7.6vw, 6.75rem)"
+            textClassName="font-display font-normal uppercase tracking-[-0.015em] leading-[0.98] text-left"
             colors={{
               first: "bg-blue-500",
               second: "bg-violet-500",
@@ -79,6 +80,8 @@ export default function HomeExhibitionSections() {
             We combine custom websites, marketing campaigns, and AmplifyFlow business automation to turn visitor attention into loyal customers.
           </p>
         </div>
+
+        <AmplifyManifestoBook />
       </section>
 
       {/* (02) — SELECTED CLIENT WORK: REAL PROJECTS */}

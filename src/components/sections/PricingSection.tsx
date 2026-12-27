@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowRight,
   Check,
   ChevronDown,
   ChevronUp,
@@ -11,6 +10,8 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
+import DeltaButton from "@/components/ui/DeltaButton";
+import RevealDisplayText from "@/components/motion/RevealDisplayText";
 import {
   pricingData,
   formatPricingText,
@@ -220,17 +221,16 @@ function PricingTierCard({
           </motion.div>
         </AnimatePresence>
 
-        <div className="space-y-2">
-          <button
-            type="button"
+        <div className="space-y-2.5">
+          <DeltaButton
+            fullWidth
+            size="md"
+            variant={index % 3 === 2 ? "primary" : index % 3 === 1 ? "accent" : "secondary"}
+            icon="arrowRight"
             onClick={() => onSelectPackage(tier.id)}
-            className={cn(
-              "w-full h-11 rounded-full flex items-center justify-center gap-2 text-xs font-sans font-medium tracking-[-0.01em] transition-colors cursor-pointer",
-              surface.button
-            )}
           >
-            <span>Explore {tier.name.split(" ")[0]}</span>
-          </button>
+            Explore {tier.name.split(" ")[0]}
+          </DeltaButton>
           <button
             type="button"
             onClick={() => onInspect(tier)}
@@ -263,10 +263,14 @@ export default function PricingSection() {
           <p className="text-[11px] font-mono uppercase tracking-[0.24em] text-[#818CF8] mb-3">
             (06) — INVESTMENT
           </p>
-          <h2 className="font-sans text-4xl sm:text-5xl md:text-[3.5rem] font-semibold tracking-[-0.035em] leading-[1.06] text-[#F4F4F5] mb-4">
-            Choose the package
-            <span className="block">that fits your growth</span>
-          </h2>
+          <RevealDisplayText
+            as="h2"
+            lines={[
+              { text: "Choose the package" },
+              { text: "that fits your growth", className: "text-[#EDEBE6]/80" },
+            ]}
+            className="text-4xl sm:text-5xl md:text-[3.75rem] tracking-[-0.015em] leading-[1.04] text-[#F4F4F5] mb-4"
+          />
           <p className="text-sm sm:text-base text-[#8C8B86] font-light leading-relaxed">
             Transparent pricing in Indian Rupees with instant US Dollar conversion across every deliverable.
           </p>
@@ -384,7 +388,7 @@ export default function PricingSection() {
                 <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#818CF8] mb-2">
                   Package Specification · {currency}
                 </p>
-                <h3 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.04em] text-[#EDEBE6] mb-3">
+                <h3 className="font-sans text-3xl sm:text-5xl font-bold tracking-[-0.035em] text-[#EDEBE6] mb-3">
                   {inspectedTier.name}
                 </h3>
                 <p className="text-sm sm:text-base text-[#8C8B86] font-light leading-relaxed">
@@ -470,18 +474,19 @@ export default function PricingSection() {
                 </div>
               </div>
 
-              <button
-                type="button"
+              <DeltaButton
+                fullWidth
+                size="lg"
+                variant="primary"
+                icon="arrowRight"
                 onClick={() => {
                   const targetPkg = inspectedTier.id;
                   setInspectedTier(null);
                   inquireWithPackage(targetPkg);
                 }}
-                className="w-full h-12 rounded-full bg-[#EDEBE6] text-[#09090B] hover:bg-[#6366f1] hover:text-[#FFFFFF] text-xs font-mono font-medium uppercase tracking-[0.16em] flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
-                <span>Start with {inspectedTier.name}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                Start with {inspectedTier.name}
+              </DeltaButton>
             </motion.div>
           </motion.div>
         )}

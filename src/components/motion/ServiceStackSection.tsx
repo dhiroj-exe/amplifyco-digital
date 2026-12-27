@@ -5,11 +5,13 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLenis } from "lenis/react";
-import { ArrowRight, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
-import { methodologySteps, studioServices } from "@/lib/studio-data";
+import { CheckCircle2, Sparkles } from "lucide-react";
+import { studioServices } from "@/lib/studio-data";
 import { useIsDesktop, useMotionTier } from "@/hooks/use-motion-capability";
 import { useSinglePage } from "@/components/SinglePageContext";
 import { computeStagedCardProgress } from "@/lib/motion-utils";
+import DeltaButton from "@/components/ui/DeltaButton";
+import RevealDisplayText from "@/components/motion/RevealDisplayText";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -226,9 +228,11 @@ export default function ServiceStackSection() {
           (03) — OUR SERVICES
         </p>
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <h2 className="font-display text-4xl sm:text-6xl lg:text-[5.25rem] font-bold tracking-[-0.045em] uppercase leading-[0.9] text-[#EDEBE6]">
-            WHAT WE DO BEST.
-          </h2>
+          <RevealDisplayText
+            as="h2"
+            lines={[{ text: "WHAT WE DO BEST." }]}
+            className="text-4xl sm:text-6xl lg:text-[5.4rem] tracking-[-0.015em] uppercase leading-[0.96] text-[#EDEBE6]"
+          />
           <p className="text-sm sm:text-base text-[#8C8B86] font-light max-w-xl lg:text-right leading-relaxed">
             Four focused capabilities working together under one roof—custom websites, video storytelling, social media management, and paid growth campaigns.
           </p>
@@ -292,7 +296,7 @@ export default function ServiceStackSection() {
                         {/* Middle Display Title + Full Description + 2x2 Deliverables */}
                         <div className="space-y-4 my-auto py-2">
                           <div className="flex flex-col xl:flex-row xl:items-baseline justify-between gap-3">
-                            <h3 className="font-display font-bold uppercase tracking-[-0.045em] leading-[0.88] text-[clamp(2rem,3.4vw,3.55rem)] select-none shrink-0">
+                            <h3 className="font-display font-normal uppercase tracking-[-0.015em] leading-[0.94] text-[clamp(2rem,3.4vw,3.55rem)] select-none shrink-0">
                               <span className="block">{theme.displayLines[0]}</span>
                               <span className="block">{theme.displayLines[1]}</span>
                             </h3>
@@ -339,30 +343,32 @@ export default function ServiceStackSection() {
                             {svc.outcomeSummary}
                           </p>
 
-                          <div className="flex items-center gap-2 shrink-0">
-                            <button
-                              type="button"
+                          <div className="flex items-center gap-2.5 shrink-0">
+                            <DeltaButton
+                              size="xs"
+                              variant="custom"
+                              icon="arrowUpRight"
+                              pillBg={theme.btnBg}
+                              textColor={theme.btnText}
+                              orbBg={theme.btnText === "#09090B" ? "#202331" : "#2563EB"}
+                              orbTextColor="#FFFFFF"
                               onClick={() => inquireWithPackage(svc.recommendedPackageId)}
-                              style={{
-                                backgroundColor: theme.btnBg,
-                                color: theme.btnText,
-                              }}
-                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[10px] font-mono font-medium uppercase tracking-[0.15em] transition-opacity hover:opacity-85 cursor-pointer"
                             >
-                              <span>Start Project</span>
-                              <ArrowUpRight className="w-3 h-3" />
-                            </button>
-                            <button
-                              type="button"
+                              Start Project
+                            </DeltaButton>
+                            <DeltaButton
+                              size="xs"
+                              variant="custom"
+                              icon="arrowRight"
+                              pillBg={theme.pillBg}
+                              textColor={theme.text}
+                              pillBorder={theme.border}
+                              orbBg={theme.btnBg}
+                              orbTextColor={theme.btnText}
                               onClick={() => scrollToSection("pricing")}
-                              style={{
-                                color: theme.text,
-                                borderColor: theme.border,
-                              }}
-                              className="inline-flex items-center px-3.5 py-2 rounded-full border text-[10px] font-mono uppercase tracking-[0.14em] transition-opacity hover:opacity-75 cursor-pointer"
                             >
                               Pricing
-                            </button>
+                            </DeltaButton>
                           </div>
                         </div>
                       </div>
@@ -411,14 +417,15 @@ export default function ServiceStackSection() {
                 ))}
               </div>
 
-              <button
-                type="button"
+              <DeltaButton
+                size="sm"
+                variant="secondary"
+                icon="arrowUpRight"
                 onClick={() => scrollToSection("pricing")}
-                className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#EDEBE6]/80 hover:text-[#3B82F6] transition-colors shrink-0 cursor-pointer"
+                className="shrink-0"
               >
-                <span>Compare Pricing Plans</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
+                Compare Pricing Plans
+              </DeltaButton>
             </div>
           </div>
         </div>
@@ -456,7 +463,7 @@ export default function ServiceStackSection() {
                 </div>
 
                 <div className="space-y-3">
-                  <h3 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[-0.04em] leading-[0.9]">
+                  <h3 className="font-display text-3xl sm:text-4xl font-normal uppercase tracking-[-0.015em] leading-[0.96]">
                     {theme.displayLines[0]} {theme.displayLines[1]}
                   </h3>
                   <p style={{ color: theme.muted }} className="text-sm font-light leading-relaxed">
@@ -483,29 +490,31 @@ export default function ServiceStackSection() {
                   </p>
 
                   <div className="pt-2 flex flex-wrap gap-2.5">
-                    <button
-                      type="button"
+                    <DeltaButton
+                      size="xs"
+                      variant="custom"
+                      icon="arrowUpRight"
+                      pillBg={theme.btnBg}
+                      textColor={theme.btnText}
+                      orbBg={theme.btnText === "#09090B" ? "#202331" : "#2563EB"}
+                      orbTextColor="#FFFFFF"
                       onClick={() => inquireWithPackage(svc.recommendedPackageId)}
-                      style={{
-                        backgroundColor: theme.btnBg,
-                        color: theme.btnText,
-                      }}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[10px] font-mono font-medium uppercase tracking-[0.14em] cursor-pointer"
                     >
-                      <span>Start Project</span>
-                      <ArrowUpRight className="w-3 h-3" />
-                    </button>
-                    <button
-                      type="button"
+                      Start Project
+                    </DeltaButton>
+                    <DeltaButton
+                      size="xs"
+                      variant="custom"
+                      icon="arrowRight"
+                      pillBg={theme.pillBg}
+                      textColor={theme.text}
+                      pillBorder={theme.border}
+                      orbBg={theme.btnBg}
+                      orbTextColor={theme.btnText}
                       onClick={() => scrollToSection("pricing")}
-                      style={{
-                        color: theme.text,
-                        borderColor: theme.border,
-                      }}
-                      className="inline-flex items-center px-4 py-2 rounded-full border text-[10px] font-mono uppercase tracking-[0.14em] cursor-pointer"
                     >
                       Pricing
-                    </button>
+                    </DeltaButton>
                   </div>
                 </div>
               </article>
@@ -514,9 +523,8 @@ export default function ServiceStackSection() {
         </div>
       )}
 
-      {/* How Our Service Delivery Works + Value Pillars */}
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 pb-24 pt-12 space-y-16">
-        {/* 3 Core Service Advantages */}
+      {/* Service Advantage Pillars */}
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 pb-20 pt-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {SERVICE_PILLARS.map((pillar) => (
             <div
@@ -537,47 +545,6 @@ export default function ServiceStackSection() {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* 4-Step Execution Methodology */}
-        <div className="pt-12 border-t border-[#EDEBE6]/12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div>
-              <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#3B82F6] mb-2">
-                How We Deliver
-              </p>
-              <h3 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-[-0.035em] text-[#EDEBE6]">
-                From Audit To Growth
-              </h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => scrollToSection("contact")}
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#EDEBE6] text-[#09090B] text-xs font-mono font-medium uppercase tracking-[0.15em] hover:bg-[#3B82F6] hover:text-[#EDEBE6] transition-colors self-start md:self-auto cursor-pointer"
-            >
-              <span>Discuss Your Scope</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {methodologySteps.map((step) => (
-              <div
-                key={step.num}
-                className="p-6 sm:p-7 rounded-2xl bg-[#111216]/90 border border-[#EDEBE6]/12 space-y-3"
-              >
-                <span className="inline-block text-xs font-mono text-[#3B82F6]">
-                  {step.num}
-                </span>
-                <h4 className="text-xl font-sans font-semibold tracking-[-0.025em] text-[#EDEBE6]">
-                  {step.title}
-                </h4>
-                <p className="text-sm text-[#8C8B86] font-light leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>

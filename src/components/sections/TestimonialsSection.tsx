@@ -4,8 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowRight,
-  ArrowUpRight,
   Clock,
   Pause,
   Play,
@@ -18,6 +16,8 @@ import { clientTestimonials, type ClientTestimonial } from "@/lib/studio-data";
 import { useSinglePage } from "@/components/SinglePageContext";
 import { useMotionTier } from "@/hooks/use-motion-capability";
 import { cn } from "@/lib/utils";
+import DeltaButton from "@/components/ui/DeltaButton";
+import RevealDisplayText from "@/components/motion/RevealDisplayText";
 
 function VerticalVideoStage({
   client,
@@ -288,12 +288,14 @@ export default function TestimonialsSection() {
             <p className="text-[11px] font-mono uppercase tracking-[0.24em] text-[#3B82F6] mb-4">
               (07) — CLIENT STORIES
             </p>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.04em] leading-[0.98] text-[#F4F4F5]">
-              Trusted by businesses.
-              <span className="block font-extralight text-[#EDEBE6]/80 mt-1">
-                Built on results.
-              </span>
-            </h2>
+            <RevealDisplayText
+              as="h2"
+              lines={[
+                { text: "Trusted by businesses." },
+                { text: "Built on results.", className: "text-[#EDEBE6]/80" },
+              ]}
+              className="text-4xl sm:text-5xl lg:text-[4.15rem] tracking-[-0.015em] leading-[1.0] text-[#F4F4F5]"
+            />
           </div>
           <p className="text-sm sm:text-base text-[#8C8B86] font-light max-w-md leading-relaxed">
             Real stories and approved reviews from the businesses we partner with—published only with direct client sign-off.
@@ -368,7 +370,7 @@ export default function TestimonialsSection() {
                       >
                         {current.index} · {current.industry}
                       </p>
-                      <h3 className="text-xl sm:text-2xl font-sans font-semibold tracking-[-0.02em] text-[#F4F4F5]">
+                      <h3 className="text-2xl sm:text-3xl font-display font-normal tracking-[-0.01em] text-[#F4F4F5]">
                         {current.clientName}
                       </h3>
                       {current.ownerName && (
@@ -407,24 +409,24 @@ export default function TestimonialsSection() {
                 )}
 
                 <div className="pt-4 flex flex-wrap items-center justify-between gap-4">
-                  <a
+                  <DeltaButton
                     href={current.websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.16em] text-[#EDEBE6]/85 hover:text-[#3B82F6] transition-colors cursor-pointer"
+                    external
+                    size="sm"
+                    variant="secondary"
+                    icon="arrowUpRight"
                   >
-                    <span>Visit Live Website</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
+                    Visit Live Website
+                  </DeltaButton>
 
-                  <button
-                    type="button"
+                  <DeltaButton
+                    size="md"
+                    variant="primary"
+                    icon="arrowRight"
                     onClick={() => scrollToSection("contact")}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#EDEBE6] text-[#09090B] text-xs font-mono font-medium uppercase tracking-[0.15em] hover:bg-[#3B82F6] hover:text-[#EDEBE6] transition-colors cursor-pointer"
                   >
-                    <span>Start a Project</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                    Start a Project
+                  </DeltaButton>
                 </div>
               </motion.div>
             </AnimatePresence>

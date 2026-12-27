@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useMotionTier } from "@/hooks/use-motion-capability";
 import { useSinglePage } from "./SinglePageContext";
 import MeetingModal from "./MeetingModal";
+import DeltaButton from "./ui/DeltaButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,7 +27,7 @@ const STUDIO_LINKS = [
 
 export default function Footer() {
   const motionTier = useMotionTier();
-  const { scrollToSection } = useSinglePage();
+  const { scrollToSection, openAmplifyFlowPortal } = useSinglePage();
   const footerRef = useRef<HTMLElement>(null);
   const wordmarkRef = useRef<HTMLAnchorElement>(null);
 
@@ -112,9 +113,9 @@ export default function Footer() {
                 e.preventDefault();
                 scrollToSection("top");
               }}
-              className="block w-full text-center font-sans font-extrabold uppercase tracking-[-0.045em] leading-[0.86] text-[#F4F4F5] hover:text-[#C4B5FD] transition-colors select-none cursor-pointer will-change-transform whitespace-nowrap text-[clamp(1.25rem,7.2vw,6.95rem)]"
+              className="block w-full text-center font-display font-normal tracking-[0.02em] leading-[0.9] text-[#F4F4F5] hover:text-[#C4B5FD] transition-colors select-none cursor-pointer will-change-transform whitespace-nowrap text-[clamp(1.5rem,7.8vw,7.4rem)]"
             >
-              AMPLIFYCO.DIGITAL
+              AmplifyCO.digital
             </a>
           </div>
 
@@ -161,14 +162,14 @@ export default function Footer() {
                 </a>
               </div>
 
-              <button
-                type="button"
+              <DeltaButton
+                size="sm"
+                variant="primary"
+                icon="arrowRight"
                 onClick={() => setIsMeetingOpen(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EDEBE6] text-[#09090B] text-[10px] font-mono font-medium uppercase tracking-[0.14em] hover:bg-[#3B82F6] hover:text-[#EDEBE6] transition-colors cursor-pointer"
               >
-                <span>Let&apos;s Collaborate</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-current" />
-              </button>
+                Let&apos;s Collaborate
+              </DeltaButton>
             </div>
 
             {/* Services Column */}
@@ -178,7 +179,8 @@ export default function Footer() {
               </p>
               <ul className="space-y-2 text-xs text-[#8C8B86]">
                 {SERVICE_LINKS.map((item) => {
-                  const isExternal = Boolean(item.href);
+                  const isAmplifyFlow = item.id === "amplifyflow";
+                  const isExternal = Boolean(item.href) && !isAmplifyFlow;
                   return (
                     <li key={item.label}>
                       <a
@@ -186,7 +188,12 @@ export default function Footer() {
                         target={isExternal ? "_blank" : undefined}
                         rel={isExternal ? "noopener noreferrer" : undefined}
                         onClick={
-                          isExternal
+                          isAmplifyFlow
+                            ? (e) => {
+                                e.preventDefault();
+                                openAmplifyFlowPortal();
+                              }
+                            : isExternal
                             ? undefined
                             : (e) => {
                                 e.preventDefault();
@@ -247,17 +254,20 @@ export default function Footer() {
                   aria-label="Email address for newsletter"
                   className="w-full min-w-0 bg-transparent text-xs text-[#EDEBE6] placeholder:text-[#8C8B86]/70 focus:outline-none py-1.5"
                 />
-                <button
+                <DeltaButton
                   type="submit"
                   disabled={subState === "loading"}
-                  className="shrink-0 px-4 py-1.5 rounded-full bg-[#EDEBE6] text-[#09090B] text-[10px] font-mono font-medium uppercase tracking-[0.14em] hover:bg-[#3B82F6] hover:text-[#EDEBE6] transition-colors cursor-pointer disabled:opacity-50"
+                  size="xs"
+                  variant="primary"
+                  icon="arrowRight"
+                  className="shrink-0"
                 >
                   {subState === "loading"
                     ? "Sending..."
                     : subState === "success"
                     ? "Subscribed"
                     : "Subscribe"}
-                </button>
+                </DeltaButton>
               </form>
               {subState === "error" ? (
                 <p className="text-[11px] text-red-400">

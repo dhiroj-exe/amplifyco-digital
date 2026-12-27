@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import MeetingModal from "./MeetingModal";
 import { useSinglePage } from "./SinglePageContext";
+import DeltaButton from "./ui/DeltaButton";
 
 interface NavItem {
   id: string;
@@ -25,7 +26,7 @@ const navLinks: NavItem[] = [
 ];
 
 export default function Navbar() {
-  const { scrollToSection } = useSinglePage();
+  const { scrollToSection, openAmplifyFlowPortal } = useSinglePage();
   const [isMeetingModalOpen, setIsMeetingModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -98,7 +99,7 @@ export default function Navbar() {
               className="h-12 sm:h-14 w-auto object-contain brightness-110 transition-transform duration-300 group-hover:scale-105"
               priority
             />
-            <span className="font-display text-base sm:text-lg font-bold tracking-[-0.02em] text-[#EDEBE6]">
+            <span className="font-display font-bold text-lg sm:text-xl tracking-[0.02em] text-[#EDEBE6]">
               AmplifyCO.digital
             </span>
           </a>
@@ -108,8 +109,9 @@ export default function Navbar() {
             className="hidden lg:flex items-center gap-7"
           >
             {navLinks.map((link) => {
-              const isExternal = Boolean(link.href);
-              const isActive = !isExternal && activeSection === link.id;
+              const isAmplifyFlow = link.id === "amplifyflow";
+              const isExternal = Boolean(link.href) && !isAmplifyFlow;
+              const isActive = !link.href && activeSection === link.id;
               return (
                 <a
                   key={link.id}
@@ -117,7 +119,13 @@ export default function Navbar() {
                   target={isExternal ? "_blank" : undefined}
                   rel={isExternal ? "noopener noreferrer" : undefined}
                   onClick={
-                    isExternal
+                    isAmplifyFlow
+                      ? (e) => {
+                          e.preventDefault();
+                          setIsMobileMenuOpen(false);
+                          openAmplifyFlowPortal();
+                        }
+                      : isExternal
                       ? undefined
                       : (e) => {
                           e.preventDefault();
@@ -141,14 +149,14 @@ export default function Navbar() {
           </nav>
 
           <div className="hidden lg:flex items-center gap-3 shrink-0">
-            <button
-              type="button"
+            <DeltaButton
+              size="sm"
+              variant="secondary"
+              icon="arrowRight"
               onClick={() => setIsMeetingModalOpen(true)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#EDEBE6]/20 bg-[#09090B]/60 text-[11px] font-mono uppercase tracking-[0.16em] text-[#EDEBE6] hover:border-[#3B82F6] hover:bg-[#111216] transition-all cursor-pointer whitespace-nowrap"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6]" />
-              <span>Let&apos;s Talk</span>
-            </button>
+              Let&apos;s Talk
+            </DeltaButton>
           </div>
 
           <button
@@ -188,8 +196,9 @@ export default function Navbar() {
                     <span className="text-[10px] text-[#3B82F6]">00</span>
                   </a>
                   {navLinks.map((link, idx) => {
-                    const isExternal = Boolean(link.href);
-                    const isActive = !isExternal && activeSection === link.id;
+                    const isAmplifyFlow = link.id === "amplifyflow";
+                    const isExternal = Boolean(link.href) && !isAmplifyFlow;
+                    const isActive = !link.href && activeSection === link.id;
                     return (
                       <a
                         key={link.id}
@@ -197,7 +206,13 @@ export default function Navbar() {
                         target={isExternal ? "_blank" : undefined}
                         rel={isExternal ? "noopener noreferrer" : undefined}
                         onClick={
-                          isExternal
+                          isAmplifyFlow
+                            ? (e) => {
+                                e.preventDefault();
+                                setIsMobileMenuOpen(false);
+                                openAmplifyFlowPortal();
+                              }
+                            : isExternal
                             ? () => setIsMobileMenuOpen(false)
                             : (e) => {
                                 e.preventDefault();
@@ -216,23 +231,25 @@ export default function Navbar() {
                   })}
                 </nav>
                 <div className="flex flex-col sm:flex-row gap-3 pt-1">
-                  <button
-                    type="button"
-                    className="w-full py-3 rounded-full border border-[#EDEBE6]/20 text-xs font-mono uppercase tracking-[0.16em] text-[#EDEBE6] hover:bg-[#17181d] transition-colors"
+                  <DeltaButton
+                    size="md"
+                    variant="secondary"
+                    fullWidth
                     onClick={() => {
                       setIsMeetingModalOpen(true);
                       setIsMobileMenuOpen(false);
                     }}
                   >
                     Book Strategy Call
-                  </button>
-                  <button
-                    type="button"
+                  </DeltaButton>
+                  <DeltaButton
+                    size="md"
+                    variant="primary"
+                    fullWidth
                     onClick={() => handleNavClick("contact")}
-                    className="w-full py-3 rounded-full bg-[#EDEBE6] text-[#09090B] text-center text-xs font-mono font-medium uppercase tracking-[0.16em] hover:bg-white transition-colors"
                   >
                     Start Project
-                  </button>
+                  </DeltaButton>
                 </div>
               </div>
             </motion.div>

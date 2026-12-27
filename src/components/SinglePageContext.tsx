@@ -3,12 +3,14 @@
 import { createContext, useCallback, useContext, useState } from "react";
 import { useLenis } from "lenis/react";
 import { useMotionTier } from "@/hooks/use-motion-capability";
+import AmplifyFlowLaunchOverlay from "@/components/motion/AmplifyFlowLaunchOverlay";
 
 interface SinglePageContextValue {
   selectedPackage: string | null;
   setSelectedPackage: (pkg: string | null) => void;
   scrollToSection: (targetId: string) => void;
   inquireWithPackage: (pkgNameOrId: string) => void;
+  openAmplifyFlowPortal: () => void;
 }
 
 const SinglePageContext = createContext<SinglePageContextValue | null>(null);
@@ -17,6 +19,11 @@ export function SinglePageProvider({ children }: { children: React.ReactNode }) 
   const lenis = useLenis();
   const motionTier = useMotionTier();
   const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
+  const [isAmplifyFlowOpen, setIsAmplifyFlowOpen] = useState(false);
+
+  const openAmplifyFlowPortal = useCallback(() => {
+    setIsAmplifyFlowOpen(true);
+  }, []);
 
   const scrollToSection = useCallback(
     (targetId: string) => {
@@ -67,9 +74,14 @@ export function SinglePageProvider({ children }: { children: React.ReactNode }) 
         setSelectedPackage,
         scrollToSection,
         inquireWithPackage,
+        openAmplifyFlowPortal,
       }}
     >
       {children}
+      <AmplifyFlowLaunchOverlay
+        isOpen={isAmplifyFlowOpen}
+        onClose={() => setIsAmplifyFlowOpen(false)}
+      />
     </SinglePageContext.Provider>
   );
 }
@@ -88,6 +100,9 @@ export function useSinglePage(): SinglePageContextValue {
       inquireWithPackage: () => {
         const el = document.getElementById("contact");
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      },
+      openAmplifyFlowPortal: () => {
+        window.location.assign("https://flow.amplifycodigital.online");
       },
     };
   }
