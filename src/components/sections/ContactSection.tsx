@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { getPackageById } from "@/lib/pricing";
 import { useSinglePage } from "@/components/SinglePageContext";
 
@@ -266,6 +266,23 @@ export default function ContactSection() {
                 </a>
               </div>
             </div>
+
+            <a
+              href="https://www.instagram.com/amplifyco.digital/?hl=en"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block p-7 rounded-2xl bg-[#111216]/94 border border-[#EDEBE6]/12 hover:border-[#3B82F6]/60 transition-colors"
+            >
+              <div className="flex items-center gap-3 mb-2">
+                <Instagram className="w-4 h-4 text-[#3B82F6]" />
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#8C8B86]">
+                  Instagram
+                </span>
+              </div>
+              <p className="text-lg font-sans font-medium text-[#EDEBE6]">
+                @amplifyco.digital
+              </p>
+            </a>
           </div>
 
           <div className="lg:col-span-7">

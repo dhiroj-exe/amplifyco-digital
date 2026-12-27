@@ -13,7 +13,7 @@ const SOCIAL_LINKS = [
     id: "instagram",
     name: "Instagram",
     color: "#E1306C",
-    url: "https://instagram.com",
+    url: "https://www.instagram.com/amplifyco.digital/?hl=en",
     position: [-3, 1.5, 1] as [number, number, number],
     icon: Instagram,
     delay: 0,

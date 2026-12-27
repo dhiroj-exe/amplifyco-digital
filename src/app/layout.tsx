@@ -4,11 +4,13 @@ import "./globals.css";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import { SinglePageProvider } from "@/components/SinglePageContext";
 import Navbar from "@/components/Navbar";
-import AIChat from "@/components/AIChat";
+// Temporarily hidden for future integration
+// import AIChat from "@/components/AIChat";
 import Footer from "@/components/Footer";
 import SignalAtmosphereLoader from "@/components/canvas/signal/SignalAtmosphereLoader";
 import CursorFlowOverlay from "@/components/motion/CursorFlowOverlay";
 import LandingIntroGate from "@/components/motion/LandingIntroGate";
+import BrowserTabExperience from "@/components/BrowserTabExperience";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -62,11 +64,12 @@ export default function RootLayout({
       >
         <SmoothScrollProvider>
           <SinglePageProvider>
+            <BrowserTabExperience />
             <LandingIntroGate />
             <SignalAtmosphereLoader />
             <CursorFlowOverlay />
             <Navbar />
-            <AIChat />
+            {/* Temporarily hidden for future integration: <AIChat /> */}
             <main className="relative z-20">{children}</main>
             <Footer />
           </SinglePageProvider>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Instagram } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useMotionTier } from "@/hooks/use-motion-capability";
@@ -149,6 +150,15 @@ export default function Footer() {
                 >
                   amplifycodigital@gmail.com
                 </a>
+                <a
+                  href="https://www.instagram.com/amplifyco.digital/?hl=en"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs text-[#8C8B86] hover:text-[#EDEBE6] mt-2 transition-colors"
+                >
+                  <Instagram className="w-3.5 h-3.5 text-[#818CF8]" />
+                  <span>@amplifyco.digital</span>
+                </a>
               </div>
 
               <button
@@ -288,6 +298,15 @@ export default function Footer() {
                 className="hover:text-[#EDEBE6] transition-colors cursor-pointer"
               >
                 Services
+              </a>
+              <a
+                href="https://www.instagram.com/amplifyco.digital/?hl=en"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-[#EDEBE6] transition-colors cursor-pointer"
+              >
+                <Instagram className="w-3.5 h-3.5" />
+                <span>Instagram</span>
               </a>
               <a
                 href="#top"
