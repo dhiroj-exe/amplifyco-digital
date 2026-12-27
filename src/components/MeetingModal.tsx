@@ -4,23 +4,33 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Calendar } from "lucide-react";
 
-export default function MeetingModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
-  const [formValues, setFormValues] = useState({ name: '', email: '', phone: '', preferredTime: '', message: '' });
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
+export default function MeetingModal({
+  isOpen,
+  onClose,
+}: {
+  isOpen: boolean;
+  onClose: () => void;
+}) {
+  const [formValues, setFormValues] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    preferredTime: "",
+    message: "",
+  });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleClose = () => {
-    setStatus('idle');
-    setErrorMessage('');
+    setStatus("idle");
+    setErrorMessage("");
     onClose();
   };
 
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        handleClose();
-      }
+      if (e.key === "Escape") handleClose();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
@@ -30,121 +40,145 @@ export default function MeetingModal({ isOpen, onClose }: { isOpen: boolean; onC
     e.preventDefault();
     if (!formValues.name || !formValues.email || !formValues.preferredTime) return;
 
-    setStatus('loading');
-    setErrorMessage('');
+    setStatus("loading");
+    setErrorMessage("");
     try {
-      const res = await fetch('/api/meeting', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formValues)
+      const res = await fetch("/api/meeting", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formValues),
       });
       const data = await res.json().catch(() => null);
       if (res.ok) {
-        setStatus('success');
-        setFormValues({ name: '', email: '', phone: '', preferredTime: '', message: '' });
+        setStatus("success");
+        setFormValues({ name: "", email: "", phone: "", preferredTime: "", message: "" });
       } else {
-        setStatus('error');
-        setErrorMessage(data?.error || 'Error sending request.');
+        setStatus("error");
+        setErrorMessage(data?.error || "Error sending request.");
       }
     } catch {
-      setStatus('error');
-      setErrorMessage('A network error occurred. Please try again.');
+      setStatus("error");
+      setErrorMessage("A network error occurred. Please try again.");
     }
   };
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <motion.div 
-          initial={{ opacity: 0 }} 
-          animate={{ opacity: 1 }} 
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={handleClose}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#09090B]/80 backdrop-blur-xl p-4"
         >
-          <motion.div 
-            initial={{ scale: 0.95, y: 20 }} 
-            animate={{ scale: 1, y: 0 }} 
-            exit={{ scale: 0.95, y: 20 }}
+          <motion.div
+            initial={{ scale: 0.96, y: 14 }}
+            animate={{ scale: 1, y: 0 }}
+            exit={{ scale: 0.96, y: 14 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#0f0f0f] border border-white/10 rounded-2xl w-full max-w-lg overflow-hidden relative"
+            className="bg-[#111216] text-[#EDEBE6] border border-[#EDEBE6]/15 rounded-2xl w-full max-w-lg overflow-hidden relative shadow-2xl"
           >
-            <button 
+            <button
               type="button"
               aria-label="Close meeting modal"
-              onClick={handleClose} 
-              className="absolute top-4 right-4 text-white/50 hover:text-white transition-colors"
+              onClick={handleClose}
+              className="absolute top-5 right-5 text-[#8C8B86] hover:text-[#EDEBE6] transition-colors cursor-pointer"
             >
-              <X className="w-6 h-6" />
+              <X className="w-5 h-5" />
             </button>
-            <div className="p-8">
+            <div className="p-7 sm:p-8">
               <div className="flex items-center gap-3 mb-6">
-                <Calendar className="w-6 h-6 text-white/60" />
-                <h2 className="text-2xl font-light tracking-wide text-white">Schedule Meeting</h2>
+                <Calendar className="w-5 h-5 text-[#3B82F6]" />
+                <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-[#EDEBE6]">
+                  LET&apos;S TALK
+                </h2>
               </div>
-              
-              {status === 'success' ? (
-                <div className="py-12 text-center text-green-400 font-light tracking-wide">
-                  Meeting request sent successfully.<br/>Our team will be in touch shortly.
+
+              {status === "success" ? (
+                <div className="py-12 text-center">
+                  <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#3B82F6] mb-4" />
+                  <p className="text-lg font-medium text-[#EDEBE6]">
+                    Meeting request received.
+                  </p>
+                  <p className="text-sm text-[#8C8B86] mt-2">
+                    Our studio team will confirm your time shortly.
+                  </p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-sm text-white/50 uppercase tracking-widest mb-2">Name</label>
-                    <input 
+                    <label className="block text-[10px] font-mono text-[#8C8B86] uppercase tracking-[0.2em] mb-1.5">
+                      Name
+                    </label>
+                    <input
                       required
-                      type="text" 
+                      type="text"
                       value={formValues.name}
-                      onChange={e => setFormValues({...formValues, name: e.target.value})}
-                      className="w-full bg-black border border-white/10 p-3 rounded text-white focus:outline-none focus:border-white/50" 
+                      onChange={(e) => setFormValues({ ...formValues, name: e.target.value })}
+                      className="w-full bg-[#09090B] border border-[#EDEBE6]/15 rounded-lg p-3 text-sm text-[#EDEBE6] focus:outline-none focus:border-[#3B82F6]"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm text-white/50 uppercase tracking-widest mb-2">Email</label>
-                    <input 
+                    <label className="block text-[10px] font-mono text-[#8C8B86] uppercase tracking-[0.2em] mb-1.5">
+                      Email
+                    </label>
+                    <input
                       required
-                      type="email" 
+                      type="email"
                       value={formValues.email}
-                      onChange={e => setFormValues({...formValues, email: e.target.value})}
-                      className="w-full bg-black border border-white/10 p-3 rounded text-white focus:outline-none focus:border-white/50" 
+                      onChange={(e) => setFormValues({ ...formValues, email: e.target.value })}
+                      className="w-full bg-[#09090B] border border-[#EDEBE6]/15 rounded-lg p-3 text-sm text-[#EDEBE6] focus:outline-none focus:border-[#3B82F6]"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm text-white/50 uppercase tracking-widest mb-2">Phone (Optional)</label>
-                    <input 
-                      type="tel" 
+                    <label className="block text-[10px] font-mono text-[#8C8B86] uppercase tracking-[0.2em] mb-1.5">
+                      Phone (Optional)
+                    </label>
+                    <input
+                      type="tel"
                       value={formValues.phone}
-                      onChange={e => setFormValues({...formValues, phone: e.target.value})}
-                      className="w-full bg-black border border-white/10 p-3 rounded text-white focus:outline-none focus:border-white/50" 
+                      onChange={(e) => setFormValues({ ...formValues, phone: e.target.value })}
+                      className="w-full bg-[#09090B] border border-[#EDEBE6]/15 rounded-lg p-3 text-sm text-[#EDEBE6] focus:outline-none focus:border-[#3B82F6]"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm text-white/50 uppercase tracking-widest mb-2">Preferred Time / Date</label>
-                    <input 
+                    <label className="block text-[10px] font-mono text-[#8C8B86] uppercase tracking-[0.2em] mb-1.5">
+                      Preferred Time / Date
+                    </label>
+                    <input
                       required
-                      type="text" 
-                      placeholder="e.g. Next Tuesday at 2pm EST"
+                      type="text"
+                      placeholder="e.g. Next Tuesday at 2pm IST"
                       value={formValues.preferredTime}
-                      onChange={e => setFormValues({...formValues, preferredTime: e.target.value})}
-                      className="w-full bg-black border border-white/10 p-3 rounded text-white focus:outline-none focus:border-white/50" 
+                      onChange={(e) =>
+                        setFormValues({ ...formValues, preferredTime: e.target.value })
+                      }
+                      className="w-full bg-[#09090B] border border-[#EDEBE6]/15 rounded-lg p-3 text-sm text-[#EDEBE6] placeholder:text-[#8C8B86]/60 focus:outline-none focus:border-[#3B82F6]"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm text-white/50 uppercase tracking-widest mb-2">Topic (Optional)</label>
-                    <textarea 
+                    <label className="block text-[10px] font-mono text-[#8C8B86] uppercase tracking-[0.2em] mb-1.5">
+                      Topic (Optional)
+                    </label>
+                    <textarea
                       value={formValues.message}
-                      onChange={e => setFormValues({...formValues, message: e.target.value})}
-                      className="w-full bg-black border border-white/10 p-3 rounded text-white focus:outline-none focus:border-white/50 resize-none h-24" 
+                      onChange={(e) => setFormValues({ ...formValues, message: e.target.value })}
+                      className="w-full bg-[#09090B] border border-[#EDEBE6]/15 rounded-lg p-3 text-sm text-[#EDEBE6] focus:outline-none focus:border-[#3B82F6] resize-none h-20"
                     />
                   </div>
-                  <button 
-                    type="submit" 
-                    disabled={status === 'loading'}
-                    className="w-full py-4 bg-white text-black font-medium tracking-wide rounded hover:bg-white/90 disabled:opacity-50 transition-colors"
+                  <button
+                    type="submit"
+                    disabled={status === "loading"}
+                    className="w-full py-3.5 rounded-full bg-[#EDEBE6] text-[#09090B] text-xs font-mono font-medium uppercase tracking-[0.18em] hover:bg-[#3B82F6] hover:text-[#EDEBE6] disabled:opacity-50 transition-colors cursor-pointer"
                   >
-                    {status === 'loading' ? 'Sending...' : 'Request Meeting'}
+                    {status === "loading" ? "Sending..." : "Request Meeting"}
                   </button>
-                  {status === 'error' && <p className="text-red-500 text-sm mt-2">{errorMessage || 'Error sending request.'}</p>}
+                  {status === "error" && (
+                    <p className="text-red-400 text-xs mt-2">
+                      {errorMessage || "Error sending request."}
+                    </p>
+                  )}
                 </form>
               )}
             </div>

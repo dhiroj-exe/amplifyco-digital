@@ -1,64 +1,308 @@
-import Link from "next/link";
-import Image from "next/image";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useMotionTier } from "@/hooks/use-motion-capability";
+import { useSinglePage } from "./SinglePageContext";
+import MeetingModal from "./MeetingModal";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const SERVICE_LINKS: { id: string; label: string; href?: string }[] = [
+  { id: "our-services", label: "Websites & Platforms" },
+  { id: "our-services", label: "Digital Marketing" },
+  { id: "amplifyflow", label: "AmplifyFlow", href: "https://flow.amplifycodigital.online" },
+  { id: "pricing", label: "Packages & Pricing" },
+];
+
+const STUDIO_LINKS = [
+  { id: "our-work", label: "Selected Work" },
+  { id: "about", label: "About Us" },
+  { id: "testimonials", label: "Reviews" },
+  { id: "contact", label: "Contact" },
+];
 
 export default function Footer() {
+  const motionTier = useMotionTier();
+  const { scrollToSection } = useSinglePage();
+  const footerRef = useRef<HTMLElement>(null);
+  const wordmarkRef = useRef<HTMLAnchorElement>(null);
+
+  const [email, setEmail] = useState("");
+  const [subState, setSubState] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [isMeetingOpen, setIsMeetingOpen] = useState(false);
+
+  // Rising edge-to-edge wordmark reveal as ContactSection scrolls off
+  useEffect(() => {
+    if (motionTier === "reduced" || !footerRef.current || !wordmarkRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        wordmarkRef.current,
+        { yPercent: 85, opacity: 0.2 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: footerRef.current,
+            start: "top 95%",
+            end: "top 35%",
+            scrub: true,
+          },
+        }
+      );
+    }, footerRef);
+
+    return () => ctx.revert();
+  }, [motionTier]);
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = email.trim();
+    if (!trimmed) return;
+
+    setSubState("loading");
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: "Newsletter Subscriber",
+          email: trimmed,
+          serviceInterested: "Newsletter & Studio Updates",
+          message: "Subscribed via website footer dispatch form.",
+        }),
+      });
+      if (res.ok) {
+        setSubState("success");
+        setEmail("");
+      } else {
+        setSubState("error");
+      }
+    } catch {
+      setSubState("error");
+    }
+  };
+
   return (
-    <footer className="py-24 bg-[#0a0a0a] border-t border-white/5 pb-12 relative z-10 w-full overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-          <div className="md:col-span-2">
-            <h2 className="text-3xl font-bold tracking-tighter mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
-              Ready to Amplify Your Brand?
-            </h2>
-            <p className="text-gray-400 mb-8 max-w-md">
-              Stop losing customers to terrible websites and boring content. Let&apos;s build something world-class.
-            </p>
-            <Link href="/contact" className="inline-block px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-gray-200 transition-colors">
-              Start Your Project Now
-            </Link>
-          </div>
-          
-          <div>
-            <h3 className="text-white font-semibold mb-6 uppercase tracking-wider text-sm">Navigation</h3>
-            <ul className="space-y-4">
-              <li><Link href="/" className="text-gray-400 hover:text-white transition-colors">Home</Link></li>
-              <li><Link href="/about" className="text-gray-400 hover:text-white transition-colors">About Us</Link></li>
-              <li><Link href="/pricing" className="text-gray-400 hover:text-white transition-colors">Pricing & Plans</Link></li>
-              <li><Link href="/testimonials" className="text-gray-400 hover:text-white transition-colors">Testimonials</Link></li>
-              <li><Link href="/contact" className="text-gray-400 hover:text-white transition-colors">Contact</Link></li>
-            </ul>
+    <>
+      <MeetingModal
+        isOpen={isMeetingOpen}
+        onClose={() => setIsMeetingOpen(false)}
+      />
+
+      <footer
+        ref={footerRef}
+        style={{
+          background:
+            "radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.14) 0%, #050508 55%, #020203 100%)",
+        }}
+        className="relative z-10 w-full text-[#EDEBE6] -mt-7 sm:-mt-9 pt-16 sm:pt-24 pb-8 sm:pb-10 overflow-hidden"
+      >
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12">
+          {/* Full-Width Rising Wordmark matching Motive closing reveal */}
+          <div className="overflow-hidden pb-12 sm:pb-16">
+            <a
+              ref={wordmarkRef}
+              href="#top"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("top");
+              }}
+              className="block w-full text-center font-sans font-extrabold uppercase tracking-[-0.045em] leading-[0.86] text-[#F4F4F5] hover:text-[#C4B5FD] transition-colors select-none cursor-pointer will-change-transform whitespace-nowrap text-[clamp(1.25rem,7.2vw,6.95rem)]"
+            >
+              AMPLIFYCO.DIGITAL
+            </a>
           </div>
 
-          <div>
-            <h3 className="text-white font-semibold mb-6 uppercase tracking-wider text-sm">Connect</h3>
-            <ul className="space-y-4">
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Twitter</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Instagram</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">LinkedIn</a></li>
-            </ul>
-          </div>
-        </div>
+          {/* Clean Multi-Column Studio Directory */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-16 sm:pb-24">
+            {/* Left Info Column */}
+            <div className="md:col-span-4 space-y-6">
+              <div>
+                <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#8C8B86] mb-1.5">
+                  Operations
+                </p>
+                <p className="text-sm font-medium text-[#EDEBE6]">
+                  Global Remote Studio
+                </p>
+                <p className="text-xs text-[#8C8B86] mt-0.5">
+                  Websites · Marketing · Automation
+                </p>
+              </div>
 
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-gray-500 text-sm">
-          <div className="flex items-center gap-3 mb-4 md:mb-0">
-            <Link href="/">
-              {/* Bolt ⚡: Swapped raw img for next/image for automatic optimization, faster LCP, and reduced bandwidth */}
-              <Image
-                src="/logo.png"
-                alt="AmplifyCO Logo"
-                width={40}
-                height={40}
-                className="h-10 w-auto object-cover rounded-xl grayscale opacity-50 hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all shadow-[0_0_10px_rgba(255,255,255,0.05)] cursor-pointer"
-              />
-            </Link>
-            <p>AmplifyCO.digital © 2026. All rights reserved.</p>
+              <div>
+                <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#8C8B86] mb-1.5">
+                  Direct Line
+                </p>
+                <a
+                  href="tel:+917978664410"
+                  className="block text-sm font-medium text-[#EDEBE6] underline underline-offset-4 decoration-[#EDEBE6]/30 hover:text-[#818CF8] transition-colors"
+                >
+                  +91 7978664410
+                </a>
+                <a
+                  href="mailto:amplifycodigital@gmail.com"
+                  className="block text-xs text-[#8C8B86] hover:text-[#EDEBE6] mt-1 transition-colors"
+                >
+                  amplifycodigital@gmail.com
+                </a>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setIsMeetingOpen(true)}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EDEBE6] text-[#09090B] text-[10px] font-mono font-medium uppercase tracking-[0.14em] hover:bg-[#3B82F6] hover:text-[#EDEBE6] transition-colors cursor-pointer"
+              >
+                <span>Let&apos;s Collaborate</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-current" />
+              </button>
+            </div>
+
+            {/* Services Column */}
+            <div className="md:col-span-2">
+              <p className="text-xs font-semibold text-[#EDEBE6] mb-3.5">
+                Solutions
+              </p>
+              <ul className="space-y-2 text-xs text-[#8C8B86]">
+                {SERVICE_LINKS.map((item) => {
+                  const isExternal = Boolean(item.href);
+                  return (
+                    <li key={item.label}>
+                      <a
+                        href={item.href ?? `#${item.id}`}
+                        target={isExternal ? "_blank" : undefined}
+                        rel={isExternal ? "noopener noreferrer" : undefined}
+                        onClick={
+                          isExternal
+                            ? undefined
+                            : (e) => {
+                                e.preventDefault();
+                                scrollToSection(item.id);
+                              }
+                        }
+                        className="hover:text-[#EDEBE6] transition-colors cursor-pointer"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            {/* Studio Column */}
+            <div className="md:col-span-2">
+              <p className="text-xs font-semibold text-[#EDEBE6] mb-3.5">
+                Studio
+              </p>
+              <ul className="space-y-2 text-xs text-[#8C8B86]">
+                {STUDIO_LINKS.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={`#${item.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection(item.id);
+                      }}
+                      className="hover:text-[#EDEBE6] transition-colors cursor-pointer"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Right Newsletter Dispatch Column */}
+            <div className="md:col-span-4 space-y-3">
+              <p className="text-xs font-semibold text-[#EDEBE6]">
+                Join our newsletter
+              </p>
+              <form
+                onSubmit={handleSubscribe}
+                className="flex items-center gap-2 rounded-full bg-[#0E0E13] p-1 pl-4 focus-within:ring-1 focus-within:ring-[#6366f1] transition-all"
+              >
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (subState !== "idle") setSubState("idle");
+                  }}
+                  placeholder="Email address"
+                  aria-label="Email address for newsletter"
+                  className="w-full min-w-0 bg-transparent text-xs text-[#EDEBE6] placeholder:text-[#8C8B86]/70 focus:outline-none py-1.5"
+                />
+                <button
+                  type="submit"
+                  disabled={subState === "loading"}
+                  className="shrink-0 px-4 py-1.5 rounded-full bg-[#EDEBE6] text-[#09090B] text-[10px] font-mono font-medium uppercase tracking-[0.14em] hover:bg-[#3B82F6] hover:text-[#EDEBE6] transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  {subState === "loading"
+                    ? "Sending..."
+                    : subState === "success"
+                    ? "Subscribed"
+                    : "Subscribe"}
+                </button>
+              </form>
+              {subState === "error" ? (
+                <p className="text-[11px] text-red-400">
+                  Unable to subscribe right now. Please email amplifycodigital@gmail.com.
+                </p>
+              ) : subState === "success" ? (
+                <p className="text-[11px] font-mono text-[#3B82F6]">
+                  Thank you. You&apos;re subscribed to AmplifyCO.digital updates.
+                </p>
+              ) : (
+                <p className="text-[11px] text-[#8C8B86]/80 leading-relaxed">
+                  Studio launches, web engineering notes, and AmplifyFlow automation updates.
+                </p>
+              )}
+            </div>
           </div>
-          <div className="flex gap-4">
-            <Link href="/about" className="hover:text-white transition-colors">Company</Link>
-            <Link href="/contact" className="hover:text-white transition-colors">Support</Link>
+
+          {/* Bottom Legal Row */}
+          <div className="pt-6 pr-16 sm:pr-20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[11px] text-[#8C8B86]/75">
+            <p>© 2026 AmplifyCO.digital - All rights reserved.</p>
+            <div className="flex flex-wrap items-center gap-5">
+              <a
+                href="#our-work"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("our-work");
+                }}
+                className="hover:text-[#EDEBE6] transition-colors cursor-pointer"
+              >
+                Work
+              </a>
+              <a
+                href="#our-services"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("our-services");
+                }}
+                className="hover:text-[#EDEBE6] transition-colors cursor-pointer"
+              >
+                Services
+              </a>
+              <a
+                href="#top"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection("top");
+                }}
+                className="hover:text-[#EDEBE6] transition-colors cursor-pointer"
+              >
+                Back to Top ↑
+              </a>
+            </div>
           </div>
         </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   );
 }

@@ -1,131 +1,244 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import MeetingModal from "./MeetingModal";
+import { useSinglePage } from "./SinglePageContext";
 
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/about", label: "About" },
-  { href: "/testimonials", label: "Testimonials" },
-  { href: "/contact", label: "Contact" },
+interface NavItem {
+  id: string;
+  label: string;
+  href?: string;
+}
+
+const navLinks: NavItem[] = [
+  { id: "our-work", label: "Work" },
+  { id: "our-services", label: "Services" },
+  { id: "amplifyflow", label: "AmplifyFlow", href: "https://flow.amplifycodigital.online" },
+  { id: "pricing", label: "Pricing" },
+  { id: "about", label: "About" },
+  { id: "testimonials", label: "Reviews" },
+  { id: "contact", label: "Contact" },
 ];
 
 export default function Navbar() {
-  const pathname = usePathname();
+  const { scrollToSection } = useSinglePage();
   const [isMeetingModalOpen, setIsMeetingModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("top");
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const ids = ["top", ...navLinks.map((l) => l.id)];
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (!elements.length || typeof IntersectionObserver === "undefined") return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target?.id) {
+          setActiveSection(visible.target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.05, 0.25, 0.5] }
+    );
+
+    elements.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  const handleNavClick = (sectionId: string) => {
+    setActiveSection(sectionId);
+    setIsMobileMenuOpen(false);
+    scrollToSection(sectionId);
+  };
 
   return (
     <>
-      <MeetingModal isOpen={isMeetingModalOpen} onClose={() => setIsMeetingModalOpen(false)} />
-      <header className="fixed top-0 left-0 w-full z-50 py-4 px-6 md:px-12 backdrop-blur-md bg-[#0b0b0b]/60 border-b border-white/5 transition-all duration-300">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-1">
-          {/* Bolt ⚡: Swapped raw img for next/image for automatic optimization, faster LCP, and reduced bandwidth */}
-          <Image
-            src="/logo.png"
-            alt="AmplifyCO.digital Logo"
-            width={80}
-            height={80}
-            className="h-20 w-auto object-contain transition-transform hover:scale-105 drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]"
-            priority
-          />
-          <span className="text-xl font-sans font-bold tracking-tighter hidden sm:block text-white">
-            AmplifyCO<span className="text-gray-400 font-light">.digital</span>
-          </span>
-        </Link>
-        <nav className="hidden md:flex gap-8">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`text-sm tracking-wide transition-colors hover:text-white ${pathname === link.href ? "text-white font-medium" : "text-gray-400"
-                }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="hidden md:flex gap-4">
-          <Button variant="outline" className="rounded-full border-white/20 text-white hover:bg-white/10 transition-colors" onClick={() => setIsMeetingModalOpen(true)}>
-            Schedule Meeting
-          </Button>
-          <Link 
-            href="/contact" 
-            className={cn(buttonVariants({ variant: "default" }), "rounded-full bg-white text-black hover:bg-gray-200 transition-colors")}
-          >
-            Start Project
-          </Link>
-        </div>
-        
-        {/* Mobile Menu Toggle */}
-        <button 
-          type="button"
-          aria-label="Toggle menu"
-          className="md:hidden text-white p-2 focus:outline-none"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
-      </div>
-
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 w-full bg-[#0b0b0b] border-b border-white/10 shadow-2xl md:hidden overflow-hidden"
-          >
-            <div className="flex flex-col px-6 py-6 gap-6">
-              <nav className="flex flex-col gap-4">
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`text-lg tracking-wide transition-colors ${
-                      pathname === link.href ? "text-white font-medium" : "text-gray-400"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </nav>
-              <div className="flex flex-col gap-3 py-4 border-t border-white/10">
-                <Button 
-                  variant="outline" 
-                  className="w-full justify-center rounded-full border-white/20 text-white hover:bg-white/10 transition-colors" 
-                  onClick={() => {
-                    setIsMeetingModalOpen(true);
-                    setIsMobileMenuOpen(false);
-                  }}
-                >
-                  Schedule Meeting
-                </Button>
-                <Link 
-                  href="/contact" 
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={cn(buttonVariants({ variant: "default" }), "w-full justify-center rounded-full bg-white text-black hover:bg-gray-200 transition-colors")}
-                >
-                  Start Project
-                </Link>
-              </div>
-            </div>
-          </motion.div>
+      <MeetingModal
+        isOpen={isMeetingModalOpen}
+        onClose={() => setIsMeetingModalOpen(false)}
+      />
+      <header
+        className={cn(
+          "fixed top-0 left-0 w-full z-50 px-5 md:px-10 transition-all duration-500",
+          isScrolled
+            ? "py-3.5 bg-[#09090B]/94 border-b border-[#EDEBE6]/10"
+            : "py-5 bg-gradient-to-b from-[#09090B]/90 to-transparent border-b border-transparent"
         )}
-      </AnimatePresence>
-    </header>
+      >
+        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-6">
+          <a
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick("top");
+            }}
+            className="flex items-center gap-3 group shrink-0 cursor-pointer"
+          >
+            <Image
+              src="/logo.png"
+              alt="AmplifyCO.digital Logo"
+              width={132}
+              height={88}
+              className="h-12 sm:h-14 w-auto object-contain brightness-110 transition-transform duration-300 group-hover:scale-105"
+              priority
+            />
+            <span className="font-display text-base sm:text-lg font-bold tracking-[-0.02em] text-[#EDEBE6]">
+              AmplifyCO.digital
+            </span>
+          </a>
+
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden lg:flex items-center gap-7"
+          >
+            {navLinks.map((link) => {
+              const isExternal = Boolean(link.href);
+              const isActive = !isExternal && activeSection === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href ?? `#${link.id}`}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
+                  onClick={
+                    isExternal
+                      ? undefined
+                      : (e) => {
+                          e.preventDefault();
+                          handleNavClick(link.id);
+                        }
+                  }
+                  className={cn(
+                    "relative py-1 text-[11px] font-mono uppercase tracking-[0.18em] transition-colors whitespace-nowrap cursor-pointer",
+                    isActive
+                      ? "text-[#EDEBE6]"
+                      : "text-[#8C8B86] hover:text-[#EDEBE6]"
+                  )}
+                >
+                  {link.label}
+                  {isActive && (
+                    <span className="absolute left-0 right-0 -bottom-0.5 h-px bg-[#3B82F6]" />
+                  )}
+                </a>
+              );
+            })}
+          </nav>
+
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsMeetingModalOpen(true)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#EDEBE6]/20 bg-[#09090B]/60 text-[11px] font-mono uppercase tracking-[0.16em] text-[#EDEBE6] hover:border-[#3B82F6] hover:bg-[#111216] transition-all cursor-pointer whitespace-nowrap"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6]" />
+              <span>Let&apos;s Talk</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded={isMobileMenuOpen}
+            className="lg:hidden text-[#EDEBE6] p-2.5 rounded-full border border-[#EDEBE6]/15 bg-[#111216]/90 focus:outline-none"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
+        </div>
+
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.22, ease: "easeOut" }}
+              className="absolute top-full left-0 w-full bg-[#09090B]/98 border-b border-[#EDEBE6]/12 shadow-2xl lg:hidden overflow-hidden"
+            >
+              <div className="flex flex-col px-6 py-6 gap-5 max-h-[82dvh] overflow-y-auto">
+                <nav className="grid grid-cols-2 gap-x-6 gap-y-2">
+                  <a
+                    href="#top"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick("top");
+                    }}
+                    className={cn(
+                      "flex items-center justify-between py-2.5 border-b border-[#EDEBE6]/10 text-xs font-mono uppercase tracking-[0.14em]",
+                      activeSection === "top" ? "text-[#EDEBE6]" : "text-[#8C8B86]"
+                    )}
+                  >
+                    <span>Home</span>
+                    <span className="text-[10px] text-[#3B82F6]">00</span>
+                  </a>
+                  {navLinks.map((link, idx) => {
+                    const isExternal = Boolean(link.href);
+                    const isActive = !isExternal && activeSection === link.id;
+                    return (
+                      <a
+                        key={link.id}
+                        href={link.href ?? `#${link.id}`}
+                        target={isExternal ? "_blank" : undefined}
+                        rel={isExternal ? "noopener noreferrer" : undefined}
+                        onClick={
+                          isExternal
+                            ? () => setIsMobileMenuOpen(false)
+                            : (e) => {
+                                e.preventDefault();
+                                handleNavClick(link.id);
+                              }
+                        }
+                        className={cn(
+                          "flex items-center justify-between py-2.5 border-b border-[#EDEBE6]/10 text-xs font-mono uppercase tracking-[0.14em]",
+                          isActive ? "text-[#EDEBE6]" : "text-[#8C8B86]"
+                        )}
+                      >
+                        <span>{link.label}</span>
+                        <span className="text-[10px] text-[#3B82F6]">0{idx + 1}</span>
+                      </a>
+                    );
+                  })}
+                </nav>
+                <div className="flex flex-col sm:flex-row gap-3 pt-1">
+                  <button
+                    type="button"
+                    className="w-full py-3 rounded-full border border-[#EDEBE6]/20 text-xs font-mono uppercase tracking-[0.16em] text-[#EDEBE6] hover:bg-[#17181d] transition-colors"
+                    onClick={() => {
+                      setIsMeetingModalOpen(true);
+                      setIsMobileMenuOpen(false);
+                    }}
+                  >
+                    Book Strategy Call
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick("contact")}
+                    className="w-full py-3 rounded-full bg-[#EDEBE6] text-[#09090B] text-center text-xs font-mono font-medium uppercase tracking-[0.16em] hover:bg-white transition-colors"
+                  >
+                    Start Project
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
     </>
   );
 }

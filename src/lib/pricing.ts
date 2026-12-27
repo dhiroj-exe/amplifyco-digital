@@ -207,6 +207,23 @@ export const pricingData = {
   ]
 };
 
+export type CurrencyCode = "INR" | "USD";
+
+export const INR_PER_USD = 85;
+
+/**
+ * Converts INR strings (e.g. "From ₹12,000", "₹12,000–₹20,000") to rounded USD equivalents.
+ */
+export function formatPricingText(text: string, currency: CurrencyCode): string {
+  if (currency === "INR") return text;
+  return text.replace(/₹([\d,]+)/g, (_, digits: string) => {
+    const inr = Number(digits.replace(/,/g, ""));
+    if (!Number.isFinite(inr) || inr <= 0) return `$${digits}`;
+    const usd = Math.max(5, Math.round(inr / INR_PER_USD / 5) * 5);
+    return `$${usd.toLocaleString("en-US")}`;
+  });
+}
+
 export function getPackageById(id: string) {
   const allPackages = [
     ...pricingData.socialMedia,
