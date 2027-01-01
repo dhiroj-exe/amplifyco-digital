@@ -4,13 +4,14 @@ import { createContext, useCallback, useContext, useState } from "react";
 import { useLenis } from "lenis/react";
 import { useMotionTier } from "@/hooks/use-motion-capability";
 import AmplifyFlowLaunchOverlay from "@/components/motion/AmplifyFlowLaunchOverlay";
+import { trackAmplifyFlowInteraction } from "@/lib/analytics";
 
 interface SinglePageContextValue {
   selectedPackage: string | null;
   setSelectedPackage: (pkg: string | null) => void;
   scrollToSection: (targetId: string) => void;
   inquireWithPackage: (pkgNameOrId: string) => void;
-  openAmplifyFlowPortal: () => void;
+  openAmplifyFlowPortal: (source?: string) => void;
 }
 
 const SinglePageContext = createContext<SinglePageContextValue | null>(null);
@@ -21,7 +22,8 @@ export function SinglePageProvider({ children }: { children: React.ReactNode }) 
   const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
   const [isAmplifyFlowOpen, setIsAmplifyFlowOpen] = useState(false);
 
-  const openAmplifyFlowPortal = useCallback(() => {
+  const openAmplifyFlowPortal = useCallback((source = "portal") => {
+    trackAmplifyFlowInteraction("portal_launch", source);
     setIsAmplifyFlowOpen(true);
   }, []);
 

@@ -12,6 +12,7 @@ import { useSinglePage } from "@/components/SinglePageContext";
 import { computeStagedCardProgress } from "@/lib/motion-utils";
 import DeltaButton from "@/components/ui/DeltaButton";
 import RevealDisplayText from "@/components/motion/RevealDisplayText";
+import { trackStartProjectClick } from "@/lib/analytics";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -352,7 +353,10 @@ export default function ServiceStackSection() {
                               textColor={theme.btnText}
                               orbBg={theme.btnText === "#09090B" ? "#202331" : "#2563EB"}
                               orbTextColor="#FFFFFF"
-                              onClick={() => inquireWithPackage(svc.recommendedPackageId)}
+                              onClick={() => {
+                                trackStartProjectClick("services_card", svc.recommendedPackageId);
+                                inquireWithPackage(svc.recommendedPackageId);
+                              }}
                             >
                               Start Project
                             </DeltaButton>
@@ -498,7 +502,10 @@ export default function ServiceStackSection() {
                       textColor={theme.btnText}
                       orbBg={theme.btnText === "#09090B" ? "#202331" : "#2563EB"}
                       orbTextColor="#FFFFFF"
-                      onClick={() => inquireWithPackage(svc.recommendedPackageId)}
+                      onClick={() => {
+                        trackStartProjectClick("services_card_mobile", svc.recommendedPackageId);
+                        inquireWithPackage(svc.recommendedPackageId);
+                      }}
                     >
                       Start Project
                     </DeltaButton>

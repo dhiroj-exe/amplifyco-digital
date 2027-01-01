@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Calendar } from "lucide-react";
 import DeltaButton from "./ui/DeltaButton";
+import { trackMeetingBookingSuccess } from "@/lib/analytics";
 
 export default function MeetingModal({
   isOpen,
@@ -52,6 +53,7 @@ export default function MeetingModal({
       const data = await res.json().catch(() => null);
       if (res.ok) {
         setStatus("success");
+        trackMeetingBookingSuccess("meeting_modal");
         setFormValues({ name: "", email: "", phone: "", preferredTime: "", message: "" });
       } else {
         setStatus("error");

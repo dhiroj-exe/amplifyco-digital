@@ -18,6 +18,7 @@ import { useMotionTier } from "@/hooks/use-motion-capability";
 import { cn } from "@/lib/utils";
 import DeltaButton from "@/components/ui/DeltaButton";
 import RevealDisplayText from "@/components/motion/RevealDisplayText";
+import { trackPortfolioClick, trackStartProjectClick } from "@/lib/analytics";
 
 function VerticalVideoStage({
   client,
@@ -73,6 +74,7 @@ function VerticalVideoStage({
             videoRef.current.play().catch(() => {});
           }
         });
+        trackPortfolioClick("testimonial_video_play", client.id);
         setIsPlaying(true);
       } else {
         videoRef.current.pause();
@@ -321,7 +323,10 @@ export default function TestimonialsSection() {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => setActiveIdx(idx)}
+                    onClick={() => {
+                      trackPortfolioClick("testimonial_select", item.id);
+                      setActiveIdx(idx);
+                    }}
                     className={cn(
                       "inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full text-xs font-sans transition-all cursor-pointer",
                       active
@@ -415,6 +420,9 @@ export default function TestimonialsSection() {
                     size="sm"
                     variant="secondary"
                     icon="arrowUpRight"
+                    onClick={() =>
+                      trackPortfolioClick("testimonial_visit_site", current.id)
+                    }
                   >
                     Visit Live Website
                   </DeltaButton>
@@ -423,7 +431,10 @@ export default function TestimonialsSection() {
                     size="md"
                     variant="primary"
                     icon="arrowRight"
-                    onClick={() => scrollToSection("contact")}
+                    onClick={() => {
+                      trackStartProjectClick("testimonials", current.id);
+                      scrollToSection("contact");
+                    }}
                   >
                     Start a Project
                   </DeltaButton>

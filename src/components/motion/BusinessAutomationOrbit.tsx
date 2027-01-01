@@ -22,6 +22,7 @@ import { useMotionTier } from "@/hooks/use-motion-capability";
 import { cn } from "@/lib/utils";
 import DeltaButton from "@/components/ui/DeltaButton";
 import RevealDisplayText from "@/components/motion/RevealDisplayText";
+import { trackAmplifyFlowInteraction } from "@/lib/analytics";
 
 interface AutomationOrbItem {
   id: string;
@@ -398,6 +399,9 @@ export default function BusinessAutomationOrbit() {
               variant="primary"
               icon="arrowRight"
               className="shadow-[0_14px_36px_rgba(0,0,0,0.45)]"
+              onClick={() =>
+                trackAmplifyFlowInteraction("orbit_cta", "business_automation_orbit")
+              }
             >
               Explore Business Automation
             </DeltaButton>

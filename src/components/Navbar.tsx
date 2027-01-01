@@ -8,6 +8,7 @@ import { Menu, X } from "lucide-react";
 import MeetingModal from "./MeetingModal";
 import { useSinglePage } from "./SinglePageContext";
 import DeltaButton from "./ui/DeltaButton";
+import { trackStartProjectClick } from "@/lib/analytics";
 
 interface NavItem {
   id: string;
@@ -123,7 +124,7 @@ export default function Navbar() {
                       ? (e) => {
                           e.preventDefault();
                           setIsMobileMenuOpen(false);
-                          openAmplifyFlowPortal();
+                          openAmplifyFlowPortal("navbar");
                         }
                       : isExternal
                       ? undefined
@@ -210,7 +211,7 @@ export default function Navbar() {
                             ? (e) => {
                                 e.preventDefault();
                                 setIsMobileMenuOpen(false);
-                                openAmplifyFlowPortal();
+                                openAmplifyFlowPortal("navbar_mobile");
                               }
                             : isExternal
                             ? () => setIsMobileMenuOpen(false)
@@ -246,7 +247,10 @@ export default function Navbar() {
                     size="md"
                     variant="primary"
                     fullWidth
-                    onClick={() => handleNavClick("contact")}
+                    onClick={() => {
+                      trackStartProjectClick("navbar_mobile");
+                      handleNavClick("contact");
+                    }}
                   >
                     Start Project
                   </DeltaButton>

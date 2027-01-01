@@ -6,6 +6,7 @@ import { getPackageById } from "@/lib/pricing";
 import { useSinglePage } from "@/components/SinglePageContext";
 import DeltaButton from "@/components/ui/DeltaButton";
 import RevealDisplayText from "@/components/motion/RevealDisplayText";
+import { trackEnquirySubmissionSuccess } from "@/lib/analytics";
 
 function ContactForm({
   packageName,
@@ -293,7 +294,10 @@ export default function ContactSection() {
             <ContactForm
               key={selectedPackage ?? "default"}
               packageName={packageName}
-              onSubmitted={() => setSelectedPackage(null)}
+              onSubmitted={() => {
+                trackEnquirySubmissionSuccess(selectedPackage);
+                setSelectedPackage(null);
+              }}
             />
           </div>
         </div>

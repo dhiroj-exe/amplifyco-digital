@@ -378,7 +378,7 @@ export default function AmplifyManifestoBook() {
                   size="xs"
                   variant="primary"
                   icon="arrowRight"
-                  onClick={openAmplifyFlowPortal}
+                  onClick={() => openAmplifyFlowPortal("manifesto_book")}
                 >
                   Open AmplifyFlow
                 </DeltaButton>

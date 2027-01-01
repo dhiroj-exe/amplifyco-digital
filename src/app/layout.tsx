@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Inter, Marcellus, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
@@ -11,6 +12,11 @@ import SignalAtmosphereLoader from "@/components/canvas/signal/SignalAtmosphereL
 import CursorFlowOverlay from "@/components/motion/CursorFlowOverlay";
 import LandingIntroGate from "@/components/motion/LandingIntroGate";
 import BrowserTabExperience from "@/components/BrowserTabExperience";
+import AnalyticsConsent from "@/components/analytics/AnalyticsConsent";
+import {
+  CONSENT_STORAGE_KEY,
+  GA_MEASUREMENT_ID,
+} from "@/lib/analytics-config";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -159,11 +165,45 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const isProdBuild = process.env.NODE_ENV === "production";
+  const consentInitScript = `
+    (function () {
+      var h = window.location.hostname.toLowerCase();
+      var isProdHost = h === 'www.amplifycodigital.online' || h === 'amplifycodigital.online';
+      if (!isProdHost) {
+        window['ga-disable-${GA_MEASUREMENT_ID}'] = true;
+      }
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      try {
+        if (window.localStorage.getItem('${CONSENT_STORAGE_KEY}') === 'granted') {
+          gtag('consent', 'update', { analytics_storage: 'granted' });
+        }
+      } catch (e) {}
+    })();
+  `;
+
   return (
     <html lang="en" className="dark" style={{ colorScheme: "dark" }}>
+      <head>
+        <script
+          id="_next-ga-consent"
+          dangerouslySetInnerHTML={{ __html: consentInitScript }}
+        />
+      </head>
       <body
         className={`${inter.variable} ${marcellus.variable} ${jetbrainsMono.variable} font-sans antialiased overflow-x-clip bg-[#09090B] text-[#EDEBE6]`}
       >
+        {isProdBuild && <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -178,6 +218,7 @@ export default function RootLayout({
             {/* Temporarily hidden for future integration: <AIChat /> */}
             <main className="relative z-20">{children}</main>
             <Footer />
+            <AnalyticsConsent />
           </SinglePageProvider>
         </SmoothScrollProvider>
       </body>

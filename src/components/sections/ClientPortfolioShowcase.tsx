@@ -13,6 +13,7 @@ import { useIsDesktop, useMotionTier } from "@/hooks/use-motion-capability";
 import { computeStagedCardProgress } from "@/lib/motion-utils";
 import DeltaButton from "@/components/ui/DeltaButton";
 import RevealDisplayText from "@/components/motion/RevealDisplayText";
+import { trackPortfolioClick, trackStartProjectClick } from "@/lib/analytics";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -387,6 +388,9 @@ export default function ClientPortfolioShowcase() {
                             textColor={theme.btnText}
                             orbBg={theme.orbBg}
                             orbTextColor="#FFFFFF"
+                            onClick={() =>
+                              trackPortfolioClick("visit_website", project.id)
+                            }
                           >
                             Visit Website
                           </DeltaButton>
@@ -396,7 +400,10 @@ export default function ClientPortfolioShowcase() {
                               size="xs"
                               variant="accent"
                               icon="play"
-                              onClick={() => setActiveVideoProject(project)}
+                              onClick={() => {
+                                trackPortfolioClick("testimonial_video_play", project.id);
+                                setActiveVideoProject(project);
+                              }}
                             >
                               Watch Review
                             </DeltaButton>
@@ -411,11 +418,13 @@ export default function ClientPortfolioShowcase() {
                             pillBorder={theme.secondaryBorder}
                             orbBg={theme.btnBg}
                             orbTextColor={theme.btnText}
-                            onClick={() =>
+                            onClick={() => {
+                              trackPortfolioClick("inquire_project", project.id);
+                              trackStartProjectClick("portfolio", project.id);
                               inquireWithPackage(
                                 `Website Similar to ${project.clientName}`
-                              )
-                            }
+                              );
+                            }}
                           >
                             Start Similar
                           </DeltaButton>
@@ -438,7 +447,10 @@ export default function ClientPortfolioShowcase() {
                     }}
                     type="button"
                     data-active={idx === 0 ? "true" : "false"}
-                    onClick={() => jumpToProject(idx)}
+                    onClick={() => {
+                      trackPortfolioClick("select_project", proj.id);
+                      jumpToProject(idx);
+                    }}
                     className="px-3.5 py-1.5 rounded-full text-[10px] font-mono uppercase tracking-[0.14em] border transition-colors cursor-pointer bg-transparent text-[#8C8B86] border-[#EDEBE6]/15 hover:text-[#EDEBE6] data-[active=true]:bg-[#EDEBE6] data-[active=true]:text-[#09090B] data-[active=true]:border-[#EDEBE6] data-[active=true]:font-medium"
                   >
                     {proj.index} · {proj.clientName}
@@ -558,6 +570,9 @@ export default function ClientPortfolioShowcase() {
                     textColor={theme.btnText}
                     orbBg={theme.orbBg}
                     orbTextColor="#FFFFFF"
+                    onClick={() =>
+                      trackPortfolioClick("visit_website", project.id)
+                    }
                   >
                     Visit Website
                   </DeltaButton>
@@ -567,7 +582,10 @@ export default function ClientPortfolioShowcase() {
                       size="xs"
                       variant="accent"
                       icon="play"
-                      onClick={() => setActiveVideoProject(project)}
+                      onClick={() => {
+                        trackPortfolioClick("testimonial_video_play", project.id);
+                        setActiveVideoProject(project);
+                      }}
                     >
                       Watch Review
                     </DeltaButton>
@@ -582,11 +600,13 @@ export default function ClientPortfolioShowcase() {
                     pillBorder={theme.secondaryBorder}
                     orbBg={theme.btnBg}
                     orbTextColor={theme.btnText}
-                    onClick={() =>
+                    onClick={() => {
+                      trackPortfolioClick("inquire_project", project.id);
+                      trackStartProjectClick("portfolio_mobile", project.id);
                       inquireWithPackage(
                         `Website Similar to ${project.clientName}`
-                      )
-                    }
+                      );
+                    }}
                   >
                     Start Similar
                   </DeltaButton>

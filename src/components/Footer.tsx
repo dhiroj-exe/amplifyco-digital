@@ -8,6 +8,7 @@ import { useMotionTier } from "@/hooks/use-motion-capability";
 import { useSinglePage } from "./SinglePageContext";
 import MeetingModal from "./MeetingModal";
 import DeltaButton from "./ui/DeltaButton";
+import { openPrivacyModal } from "@/lib/analytics";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -191,7 +192,7 @@ export default function Footer() {
                           isAmplifyFlow
                             ? (e) => {
                                 e.preventDefault();
-                                openAmplifyFlowPortal();
+                                openAmplifyFlowPortal("footer");
                               }
                             : isExternal
                             ? undefined
@@ -318,6 +319,13 @@ export default function Footer() {
                 <Instagram className="w-3.5 h-3.5" />
                 <span>Instagram</span>
               </a>
+              <button
+                type="button"
+                onClick={openPrivacyModal}
+                className="hover:text-[#EDEBE6] transition-colors cursor-pointer"
+              >
+                Privacy &amp; Cookies
+              </button>
               <a
                 href="#top"
                 onClick={(e) => {

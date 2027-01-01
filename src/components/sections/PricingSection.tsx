@@ -20,6 +20,10 @@ import {
 } from "@/lib/pricing";
 import { useSinglePage } from "@/components/SinglePageContext";
 import { cn } from "@/lib/utils";
+import {
+  trackPricingInteraction,
+  trackStartProjectClick,
+} from "@/lib/analytics";
 
 export interface PricingTier {
   id: string;
@@ -285,7 +289,12 @@ export default function PricingSection() {
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() => setActiveTab(cat.id)}
+                  onClick={() => {
+                    trackPricingInteraction("category_switch", {
+                      category: cat.id,
+                    });
+                    setActiveTab(cat.id);
+                  }}
                   className={cn(
                     "px-4 py-2 rounded-full text-[11px] font-mono uppercase tracking-[0.12em] transition-colors cursor-pointer",
                     active
@@ -318,7 +327,12 @@ export default function PricingSection() {
                 <button
                   key={code}
                   type="button"
-                  onClick={() => setCurrency(code)}
+                  onClick={() => {
+                    trackPricingInteraction("currency_toggle", {
+                      currency: code,
+                    });
+                    setCurrency(code);
+                  }}
                   aria-pressed={active}
                   className={cn(
                     "px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-[0.12em] transition-colors cursor-pointer",
@@ -342,8 +356,23 @@ export default function PricingSection() {
               tier={tier}
               index={idx}
               currency={currency}
-              onInspect={setInspectedTier}
-              onSelectPackage={inquireWithPackage}
+              onInspect={(t) => {
+                trackPricingInteraction("inspect_package", {
+                  category: activeTab,
+                  currency,
+                  packageId: t.id,
+                });
+                setInspectedTier(t);
+              }}
+              onSelectPackage={(pkgId) => {
+                trackPricingInteraction("select_package", {
+                  category: activeTab,
+                  currency,
+                  packageId: pkgId,
+                });
+                trackStartProjectClick("pricing", pkgId);
+                inquireWithPackage(pkgId);
+              }}
             />
           ))}
         </div>
@@ -481,6 +510,12 @@ export default function PricingSection() {
                 icon="arrowRight"
                 onClick={() => {
                   const targetPkg = inspectedTier.id;
+                  trackPricingInteraction("select_package", {
+                    category: activeTab,
+                    currency,
+                    packageId: targetPkg,
+                  });
+                  trackStartProjectClick("pricing_modal", targetPkg);
                   setInspectedTier(null);
                   inquireWithPackage(targetPkg);
                 }}

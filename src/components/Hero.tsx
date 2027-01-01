@@ -9,6 +9,7 @@ import { useSinglePage } from "@/components/SinglePageContext";
 import FoldText from "@/components/motion/FoldText";
 import { hasLandingIntroPlayed } from "@/components/motion/LandingIntroOverlay";
 import DeltaButton from "@/components/ui/DeltaButton";
+import { trackPortfolioClick, trackStartProjectClick } from "@/lib/analytics";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -184,7 +185,10 @@ export default function Hero() {
             size="lg"
             variant="primary"
             icon="arrowRight"
-            onClick={() => scrollToSection("contact")}
+            onClick={() => {
+              trackStartProjectClick("hero");
+              scrollToSection("contact");
+            }}
             className="shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
           >
             Start Your Project
@@ -193,7 +197,10 @@ export default function Hero() {
             size="lg"
             variant="secondary"
             icon="arrowRight"
-            onClick={() => scrollToSection("our-work")}
+            onClick={() => {
+              trackPortfolioClick("select_project", "hero_explore_work");
+              scrollToSection("our-work");
+            }}
           >
             Explore Our Work
           </DeltaButton>
