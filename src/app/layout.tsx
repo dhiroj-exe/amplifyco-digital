@@ -96,14 +96,14 @@ const structuredData = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: {
-    canonical: "/",
+    canonical: `${SITE_URL}/`,
   },
   title: {
     default: "AmplifyCO.digital | Turn Your Business Into a Brand",
     template: "%s | AmplifyCO.digital",
   },
   description:
-    "Turn your business into a brand with AmplifyCO.digital. We build custom websites, results-driven digital marketing campaigns, and AmplifyFlow appointment automation.",
+    "AmplifyCO.digital builds custom websites, digital marketing campaigns, and AmplifyFlow appointment automation to turn visitors into loyal customers.",
   applicationName: "AmplifyCO.digital",
   authors: [{ name: "AmplifyCO.digital", url: `${SITE_URL}/` }],
   creator: "AmplifyCO.digital",

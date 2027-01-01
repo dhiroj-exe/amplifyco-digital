@@ -124,55 +124,49 @@ export default function Hero() {
         className="max-w-6xl w-full mx-auto relative z-10 text-center flex flex-col items-center my-auto py-8"
       >
         <h1 className="font-display font-normal uppercase tracking-[-0.015em] leading-[1.0] text-[#EDEBE6] select-none max-w-6xl mx-auto flex flex-col items-center">
-          <span className="sr-only">TURN YOUR BUSINESS INTO A BRAND.</span>
-          <span
-            aria-hidden="true"
-            className="w-full flex flex-col items-center"
-          >
-            <FoldText
-              text="TURN YOUR BUSINESS"
-              foldStyle="paper"
-              splitBy={motionTier === "reduced" ? "word" : "char"}
-              hinge="top"
-              trigger="mount"
-              delay={heroBaseDelay}
-              foldAngle={92}
-              duration={isFull ? 0.9 : 0.7}
-              stagger={isFull ? 0.052 : 0.036}
-              staggerFrom="start"
-              ease="power3.out"
-              hoverRefold={isFull}
-              refoldRadius={140}
-              refoldAngle={42}
-              perspective={700}
-              creaseShading={isFull ? 0.42 : 0}
-              fontSize="clamp(2.5rem, 7.6vw, 7.75rem)"
-              fontWeight={400}
-              className="text-center"
-            />
-            <FoldText
-              text="INTO A BRAND."
-              foldStyle="paper"
-              splitBy={motionTier === "reduced" ? "word" : "char"}
-              hinge="top"
-              trigger="mount"
-              delay={heroBaseDelay + 0.3}
-              foldAngle={92}
-              duration={isFull ? 0.9 : 0.7}
-              stagger={isFull ? 0.056 : 0.04}
-              staggerFrom="start"
-              ease="power3.out"
-              hoverRefold={isFull}
-              refoldRadius={140}
-              refoldAngle={42}
-              perspective={700}
-              creaseShading={isFull ? 0.42 : 0}
-              fontSize="clamp(2.5rem, 7.6vw, 7.75rem)"
-              fontWeight={400}
-              color="rgba(237, 235, 230, 0.8)"
-              className="text-center mt-1.5"
-            />
-          </span>
+          <FoldText
+            text="TURN YOUR BUSINESS"
+            foldStyle="paper"
+            splitBy={motionTier === "reduced" ? "word" : "char"}
+            hinge="top"
+            trigger="mount"
+            delay={heroBaseDelay}
+            foldAngle={92}
+            duration={isFull ? 0.9 : 0.7}
+            stagger={isFull ? 0.052 : 0.036}
+            staggerFrom="start"
+            ease="power3.out"
+            hoverRefold={isFull}
+            refoldRadius={140}
+            refoldAngle={42}
+            perspective={700}
+            creaseShading={isFull ? 0.42 : 0}
+            fontSize="clamp(2.5rem, 7.6vw, 7.75rem)"
+            fontWeight={400}
+            className="text-center"
+          />
+          <FoldText
+            text="INTO A BRAND."
+            foldStyle="paper"
+            splitBy={motionTier === "reduced" ? "word" : "char"}
+            hinge="top"
+            trigger="mount"
+            delay={heroBaseDelay + 0.3}
+            foldAngle={92}
+            duration={isFull ? 0.9 : 0.7}
+            stagger={isFull ? 0.056 : 0.04}
+            staggerFrom="start"
+            ease="power3.out"
+            hoverRefold={isFull}
+            refoldRadius={140}
+            refoldAngle={42}
+            perspective={700}
+            creaseShading={isFull ? 0.42 : 0}
+            fontSize="clamp(2.5rem, 7.6vw, 7.75rem)"
+            fontWeight={400}
+            color="rgba(237, 235, 230, 0.8)"
+            className="text-center mt-1.5"
+          />
         </h1>
 
         <p
