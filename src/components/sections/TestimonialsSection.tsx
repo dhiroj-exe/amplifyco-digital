@@ -135,7 +135,7 @@ function VerticalVideoStage({
             <div className="relative w-full h-full">
               <Image
                 src={client.posterSrc}
-                alt={`${client.clientName} 9:16 showcase`}
+                alt={`${client.clientName} client video review for AmplifyCO.digital`}
                 fill
                 loading="lazy"
                 sizes="(max-width: 640px) 310px, 335px"

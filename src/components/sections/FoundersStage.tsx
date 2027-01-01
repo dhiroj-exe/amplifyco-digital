@@ -215,7 +215,7 @@ function FounderSlot({
             <div className="relative h-40 w-full rounded-xl overflow-hidden bg-[#09090B]/70 my-3">
               <Image
                 src={founder.image}
-                alt={founder.name}
+                alt={`${founder.name}, ${founder.role} at AmplifyCO.digital`}
                 fill
                 sizes="(max-width: 768px) 92vw, 310px"
                 className={cn(
