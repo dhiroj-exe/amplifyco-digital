@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLenis } from "lenis/react";
@@ -13,6 +14,14 @@ import { computeStagedCardProgress } from "@/lib/motion-utils";
 import DeltaButton from "@/components/ui/DeltaButton";
 import RevealDisplayText from "@/components/motion/RevealDisplayText";
 import { trackStartProjectClick } from "@/lib/analytics";
+import { SERVICE_LINK_DIRECTORY } from "@/lib/service-pages-data";
+
+const SERVICE_CARD_ROUTES: Record<string, string> = {
+  web: "/services/website-development",
+  content: "/services/social-media-marketing",
+  social: "/services/digital-marketing",
+  strategy: "/services/seo",
+};
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -373,6 +382,13 @@ export default function ServiceStackSection() {
                             >
                               Pricing
                             </DeltaButton>
+                            <Link
+                              href={SERVICE_CARD_ROUTES[svc.id] ?? "/services/website-development"}
+                              style={{ color: theme.code }}
+                              className="ml-1 text-[10px] font-mono uppercase tracking-[0.14em] underline underline-offset-4 hover:opacity-75 transition-opacity whitespace-nowrap"
+                            >
+                              Explore →
+                            </Link>
                           </div>
                         </div>
                       </div>
@@ -522,6 +538,13 @@ export default function ServiceStackSection() {
                     >
                       Pricing
                     </DeltaButton>
+                    <Link
+                      href={SERVICE_CARD_ROUTES[svc.id] ?? "/services/website-development"}
+                      style={{ color: theme.code }}
+                      className="inline-flex items-center px-2 text-[10px] font-mono uppercase tracking-[0.14em] underline underline-offset-4 hover:opacity-75 transition-opacity"
+                    >
+                      Explore Details →
+                    </Link>
                   </div>
                 </div>
               </article>
@@ -552,6 +575,24 @@ export default function ServiceStackSection() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Dedicated Service Pages Directory for Crawlers & Visitors */}
+        <div className="mt-8 pt-6 border-t border-[#EDEBE6]/10 flex flex-wrap items-center justify-between gap-4">
+          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#8C8B86]">
+            Explore Dedicated Service Pages
+          </span>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {SERVICE_LINK_DIRECTORY.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="px-3.5 py-1.5 rounded-full bg-[#111216] border border-[#EDEBE6]/12 hover:border-[#3B82F6]/60 text-[11px] font-mono text-[#D4D3CE] hover:text-white transition-colors"
+              >
+                {item.shortLabel}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useCallback, useContext, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { useMotionTier } from "@/hooks/use-motion-capability";
 import AmplifyFlowLaunchOverlay from "@/components/motion/AmplifyFlowLaunchOverlay";
@@ -18,6 +19,8 @@ const SinglePageContext = createContext<SinglePageContextValue | null>(null);
 
 export function SinglePageProvider({ children }: { children: React.ReactNode }) {
   const lenis = useLenis();
+  const router = useRouter();
+  const pathname = usePathname();
   const motionTier = useMotionTier();
   const [selectedPackage, setSelectedPackage] = useState<string | null>(null);
   const [isAmplifyFlowOpen, setIsAmplifyFlowOpen] = useState(false);
@@ -27,6 +30,26 @@ export function SinglePageProvider({ children }: { children: React.ReactNode }) 
     setIsAmplifyFlowOpen(true);
   }, []);
 
+  // Scroll smoothly to hash target after cross-route navigation to `/`
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const hash = window.location.hash.replace(/^#/, "");
+    if (!hash) return;
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(hash);
+      if (!el) return;
+      if (lenis) {
+        lenis.scrollTo(el, { offset: -12, duration: 1.05 });
+      } else {
+        el.scrollIntoView({
+          behavior: motionTier === "reduced" ? "auto" : "smooth",
+          block: "start",
+        });
+      }
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [pathname, lenis, motionTier]);
+
   const scrollToSection = useCallback(
     (targetId: string) => {
       if (/^https?:\/\//i.test(targetId)) {
@@ -34,6 +57,12 @@ export function SinglePageProvider({ children }: { children: React.ReactNode }) 
         return;
       }
       const cleanId = targetId.replace(/^\/?#/, "");
+      if (pathname !== "/") {
+        const dest = !cleanId || cleanId === "top" ? "/" : `/#${cleanId}`;
+        router.push(dest);
+        return;
+      }
+
       if (!cleanId || cleanId === "top") {
         if (lenis) {
           lenis.scrollTo(0, { duration: 1.15 });
@@ -58,7 +87,7 @@ export function SinglePageProvider({ children }: { children: React.ReactNode }) 
         });
       }
     },
-    [lenis, motionTier]
+    [lenis, motionTier, pathname, router]
   );
 
   const inquireWithPackage = useCallback(

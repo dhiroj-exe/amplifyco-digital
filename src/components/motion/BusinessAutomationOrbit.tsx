@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import {
   motion,
   useAnimationFrame,
@@ -391,7 +392,7 @@ export default function BusinessAutomationOrbit() {
             From appointment bookings to customer communication, we automate repetitive tasks so you can focus on growing your business.
           </p>
 
-          <div className="pt-2 flex justify-center">
+          <div className="pt-2 flex flex-col items-center gap-3">
             <DeltaButton
               href="https://flow.amplifycodigital.online"
               external
@@ -405,6 +406,21 @@ export default function BusinessAutomationOrbit() {
             >
               Explore Business Automation
             </DeltaButton>
+            <div className="flex flex-wrap items-center justify-center gap-4 text-[11px] font-mono uppercase tracking-[0.14em] text-[#8C8B86]">
+              <Link
+                href="/services/business-automation"
+                className="hover:text-[#EDEBE6] underline underline-offset-4 transition-colors"
+              >
+                Automation Overview
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link
+                href="/amplifyflow"
+                className="hover:text-[#34D399] underline underline-offset-4 transition-colors"
+              >
+                About AmplifyFlow
+              </Link>
+            </div>
           </div>
         </motion.div>
       </div>

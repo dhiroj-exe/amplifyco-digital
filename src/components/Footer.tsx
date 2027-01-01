@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Instagram } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,18 +10,14 @@ import { useSinglePage } from "./SinglePageContext";
 import MeetingModal from "./MeetingModal";
 import DeltaButton from "./ui/DeltaButton";
 import { openPrivacyModal } from "@/lib/analytics";
+import { SERVICE_LINK_DIRECTORY } from "@/lib/service-pages-data";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SERVICE_LINKS: { id: string; label: string; href?: string }[] = [
-  { id: "our-services", label: "Websites & Platforms" },
-  { id: "our-services", label: "Digital Marketing" },
-  { id: "amplifyflow", label: "AmplifyFlow", href: "https://flow.amplifycodigital.online" },
-  { id: "pricing", label: "Packages & Pricing" },
-];
-
 const STUDIO_LINKS = [
   { id: "our-work", label: "Selected Work" },
+  { id: "our-services", label: "Services Overview" },
+  { id: "pricing", label: "Packages & Pricing" },
   { id: "about", label: "About Us" },
   { id: "testimonials", label: "Reviews" },
   { id: "contact", label: "Contact" },
@@ -28,7 +25,7 @@ const STUDIO_LINKS = [
 
 export default function Footer() {
   const motionTier = useMotionTier();
-  const { scrollToSection, openAmplifyFlowPortal } = useSinglePage();
+  const { scrollToSection } = useSinglePage();
   const footerRef = useRef<HTMLElement>(null);
   const wordmarkRef = useRef<HTMLAnchorElement>(null);
 
@@ -173,41 +170,22 @@ export default function Footer() {
               </DeltaButton>
             </div>
 
-            {/* Services Column */}
+            {/* Services Column (Crawlable internal links to dedicated SEO service pages) */}
             <div className="md:col-span-2">
               <p className="text-xs font-semibold text-[#EDEBE6] mb-3.5">
                 Solutions
               </p>
               <ul className="space-y-2 text-xs text-[#8C8B86]">
-                {SERVICE_LINKS.map((item) => {
-                  const isAmplifyFlow = item.id === "amplifyflow";
-                  const isExternal = Boolean(item.href) && !isAmplifyFlow;
-                  return (
-                    <li key={item.label}>
-                      <a
-                        href={item.href ?? `#${item.id}`}
-                        target={isExternal ? "_blank" : undefined}
-                        rel={isExternal ? "noopener noreferrer" : undefined}
-                        onClick={
-                          isAmplifyFlow
-                            ? (e) => {
-                                e.preventDefault();
-                                openAmplifyFlowPortal("footer");
-                              }
-                            : isExternal
-                            ? undefined
-                            : (e) => {
-                                e.preventDefault();
-                                scrollToSection(item.id);
-                              }
-                        }
-                        className="hover:text-[#EDEBE6] transition-colors cursor-pointer"
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  );
-                })}
+                {SERVICE_LINK_DIRECTORY.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="hover:text-[#EDEBE6] transition-colors cursor-pointer"
+                    >
+                      {item.shortLabel}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -219,8 +197,8 @@ export default function Footer() {
               <ul className="space-y-2 text-xs text-[#8C8B86]">
                 {STUDIO_LINKS.map((item) => (
                   <li key={item.label}>
-                    <a
-                      href={`#${item.id}`}
+                    <Link
+                      href={`/#${item.id}`}
                       onClick={(e) => {
                         e.preventDefault();
                         scrollToSection(item.id);
@@ -228,7 +206,7 @@ export default function Footer() {
                       className="hover:text-[#EDEBE6] transition-colors cursor-pointer"
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -290,8 +268,8 @@ export default function Footer() {
           <div className="pt-6 pr-16 sm:pr-20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[11px] text-[#8C8B86]/75">
             <p>© 2026 AmplifyCO.digital - All rights reserved.</p>
             <div className="flex flex-wrap items-center gap-5">
-              <a
-                href="#our-work"
+              <Link
+                href="/#our-work"
                 onClick={(e) => {
                   e.preventDefault();
                   scrollToSection("our-work");
@@ -299,17 +277,13 @@ export default function Footer() {
                 className="hover:text-[#EDEBE6] transition-colors cursor-pointer"
               >
                 Work
-              </a>
-              <a
-                href="#our-services"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection("our-services");
-                }}
+              </Link>
+              <Link
+                href="/services/website-development"
                 className="hover:text-[#EDEBE6] transition-colors cursor-pointer"
               >
                 Services
-              </a>
+              </Link>
               <a
                 href="https://www.instagram.com/amplifyco.digital/?hl=en"
                 target="_blank"

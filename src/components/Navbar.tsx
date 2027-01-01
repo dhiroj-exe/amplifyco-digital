@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -84,8 +85,8 @@ export default function Navbar() {
         )}
       >
         <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-6">
-          <a
-            href="#top"
+          <Link
+            href="/"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick("top");
@@ -103,7 +104,7 @@ export default function Navbar() {
             <span className="font-display font-bold text-lg sm:text-xl tracking-[0.02em] text-[#EDEBE6]">
               AmplifyCO.digital
             </span>
-          </a>
+          </Link>
 
           <nav
             aria-label="Primary Navigation"
@@ -116,7 +117,7 @@ export default function Navbar() {
               return (
                 <a
                   key={link.id}
-                  href={link.href ?? `#${link.id}`}
+                  href={link.href ?? `/#${link.id}`}
                   target={isExternal ? "_blank" : undefined}
                   rel={isExternal ? "noopener noreferrer" : undefined}
                   onClick={
@@ -182,8 +183,8 @@ export default function Navbar() {
             >
               <div className="flex flex-col px-6 py-6 gap-5 max-h-[82dvh] overflow-y-auto">
                 <nav className="grid grid-cols-2 gap-x-6 gap-y-2">
-                  <a
-                    href="#top"
+                  <Link
+                    href="/"
                     onClick={(e) => {
                       e.preventDefault();
                       handleNavClick("top");
@@ -195,7 +196,7 @@ export default function Navbar() {
                   >
                     <span>Home</span>
                     <span className="text-[10px] text-[#3B82F6]">00</span>
-                  </a>
+                  </Link>
                   {navLinks.map((link, idx) => {
                     const isAmplifyFlow = link.id === "amplifyflow";
                     const isExternal = Boolean(link.href) && !isAmplifyFlow;
@@ -203,7 +204,7 @@ export default function Navbar() {
                     return (
                       <a
                         key={link.id}
-                        href={link.href ?? `#${link.id}`}
+                        href={link.href ?? `/#${link.id}`}
                         target={isExternal ? "_blank" : undefined}
                         rel={isExternal ? "noopener noreferrer" : undefined}
                         onClick={
