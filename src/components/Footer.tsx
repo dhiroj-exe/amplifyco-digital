@@ -123,13 +123,13 @@ export default function Footer() {
             <div className="md:col-span-4 space-y-6">
               <div>
                 <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-[#8C8B86] mb-1.5">
-                  Operations
+                  Agency Scope
                 </p>
                 <p className="text-sm font-medium text-[#EDEBE6]">
-                  Global Remote Studio
+                  Odisha, India &amp; International
                 </p>
                 <p className="text-xs text-[#8C8B86] mt-0.5">
-                  Websites · Marketing · Automation
+                  Website Development · Digital Marketing · Business Automation
                 </p>
               </div>
 
@@ -266,7 +266,7 @@ export default function Footer() {
 
           {/* Bottom Legal Row */}
           <div className="pt-6 pr-16 sm:pr-20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[11px] text-[#8C8B86]/75">
-            <p>© 2026 AmplifyCO.digital - All rights reserved.</p>
+            <p>© 2026 AmplifyCO.digital — Website Development, Digital Marketing &amp; Business Automation.</p>
             <div className="flex flex-wrap items-center gap-5">
               <Link
                 href="/#our-work"

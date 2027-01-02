@@ -66,7 +66,7 @@ export default function AboutSection() {
             />
           </div>
           <p className="text-sm sm:text-base text-[#8C8B86] font-light max-w-md leading-relaxed">
-            A focused team of strategists, developers, and creative directors turning ambitious businesses into memorable brands.
+            AmplifyCO.digital is a website development, digital marketing, and business automation agency serving ambitious businesses across Odisha, India, and internationally.
           </p>
         </div>
 

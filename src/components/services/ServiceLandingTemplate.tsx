@@ -83,21 +83,6 @@ export default function ServiceLandingTemplate({
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        name: "AmplifyCO.digital",
-        url: `${SITE_URL}/`,
-        logo: {
-          "@type": "ImageObject",
-          url: `${SITE_URL}/logo.png`,
-          width: 1280,
-          height: 851,
-        },
-        email: "amplifycodigital@gmail.com",
-        telephone: "+91-79786-64410",
-        sameAs: ["https://www.instagram.com/amplifyco.digital/?hl=en"],
-      },
-      {
         "@type": "Service",
         "@id": `${pageUrl}#service`,
         name: config.breadcrumbLabel,
@@ -107,12 +92,20 @@ export default function ServiceLandingTemplate({
         provider: {
           "@id": `${SITE_URL}/#organization`,
         },
+        ...(config.isAmplifyFlow
+          ? {
+              isRelatedTo: {
+                "@id": `${SITE_URL}/amplifyflow#software`,
+              },
+            }
+          : {}),
         areaServed: [
           { "@type": "City", name: "Jajpur Road" },
           { "@type": "City", name: "Cuttack" },
           { "@type": "City", name: "Bhubaneswar" },
-          { "@type": "State", name: "Odisha" },
+          { "@type": "AdministrativeArea", name: "Odisha" },
           { "@type": "Country", name: "India" },
+          { "@type": "Place", name: "Worldwide" },
         ],
       },
       {

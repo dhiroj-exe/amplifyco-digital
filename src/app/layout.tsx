@@ -47,21 +47,41 @@ const structuredData = {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
       name: "AmplifyCO.digital",
-      alternateName: "AmplifyCO Digital",
+      alternateName: ["AmplifyCO Digital", "AmplifyCO"],
       url: `${SITE_URL}/`,
       logo: {
         "@type": "ImageObject",
+        "@id": `${SITE_URL}/#logo`,
         url: `${SITE_URL}/logo.png`,
+        contentUrl: `${SITE_URL}/logo.png`,
         width: 1280,
         height: 851,
+        caption: "AmplifyCO.digital",
       },
       image: `${SITE_URL}/artworks/hero-sculpture.jpg`,
       description:
-        "Digital agency building custom websites, marketing campaigns, brand systems, and AmplifyFlow appointment & workflow automation for ambitious businesses.",
+        "AmplifyCO.digital is a website development, digital marketing, and business automation company serving businesses across Odisha, India, and internationally, and creator of AmplifyFlow.",
       email: "amplifycodigital@gmail.com",
       telephone: "+91-79786-64410",
       sameAs: ["https://www.instagram.com/amplifyco.digital/?hl=en"],
-      founders: [
+      areaServed: [
+        { "@type": "City", name: "Jajpur Road" },
+        { "@type": "City", name: "Cuttack" },
+        { "@type": "City", name: "Bhubaneswar" },
+        { "@type": "AdministrativeArea", name: "Odisha" },
+        { "@type": "Country", name: "India" },
+        { "@type": "Place", name: "Worldwide" },
+      ],
+      knowsAbout: [
+        "Website Development",
+        "Next.js Web Development",
+        "Digital Marketing",
+        "Search Engine Optimization",
+        "Social Media Marketing",
+        "Business Automation",
+        "AmplifyFlow",
+      ],
+      founder: [
         { "@type": "Person", name: "Kumar Arav Routray" },
         { "@type": "Person", name: "Dhiroj Nayak" },
         { "@type": "Person", name: "Trinath Mohanty" },
@@ -80,21 +100,33 @@ const structuredData = {
           contactType: "sales",
         },
       ],
-      owns: {
-        "@type": "SoftwareApplication",
-        name: "AmplifyFlow",
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Web",
-        url: "https://flow.amplifycodigital.online",
-      },
+      owns: { "@id": `${SITE_URL}/amplifyflow#software` },
     },
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
       name: "AmplifyCO.digital",
+      alternateName: ["AmplifyCO Digital", "AmplifyCO"],
+      description:
+        "Official website of AmplifyCO.digital — website development, digital marketing, and business automation agency serving Odisha, India, and international businesses.",
       publisher: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "en",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_URL}/amplifyflow#software`,
+      name: "AmplifyFlow",
+      alternateName: "AmplifyFlow by AmplifyCO.digital",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      url: `${SITE_URL}/amplifyflow`,
+      sameAs: "https://flow.amplifycodigital.online/",
+      description:
+        "Online appointment booking, printable reception QR standee, and daily scheduling platform built by AmplifyCO.digital for workshops, salons, clinics, studios, and service businesses.",
+      creator: { "@id": `${SITE_URL}/#organization` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      brand: { "@id": `${SITE_URL}/#organization` },
     },
   ],
 };
@@ -105,23 +137,24 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/`,
   },
   title: {
-    default: "AmplifyCO.digital | Turn Your Business Into a Brand",
+    default:
+      "AmplifyCO.digital | Website Development, Digital Marketing & Business Automation",
     template: "%s | AmplifyCO.digital",
   },
   description:
-    "AmplifyCO.digital builds custom websites, digital marketing campaigns, and AmplifyFlow appointment automation to turn visitors into loyal customers.",
+    "AmplifyCO.digital is a website development, digital marketing, and business automation agency serving businesses across Odisha, India, and internationally.",
   applicationName: "AmplifyCO.digital",
   authors: [{ name: "AmplifyCO.digital", url: `${SITE_URL}/` }],
   creator: "AmplifyCO.digital",
   publisher: "AmplifyCO.digital",
   keywords: [
     "AmplifyCO.digital",
+    "AmplifyCO Digital",
+    "AmplifyCO",
     "AmplifyFlow",
-    "custom website development",
-    "digital marketing agency",
-    "brand design",
+    "website development company Odisha",
+    "digital marketing agency India",
     "business automation",
-    "online appointment booking software",
   ],
   robots: {
     index: true,
@@ -139,23 +172,25 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: `${SITE_URL}/`,
     siteName: "AmplifyCO.digital",
-    title: "AmplifyCO.digital | Turn Your Business Into a Brand",
+    title:
+      "AmplifyCO.digital | Website Development, Digital Marketing & Business Automation",
     description:
-      "Custom websites, digital marketing campaigns, and AmplifyFlow business automation engineered to turn visitors into loyal customers.",
+      "AmplifyCO.digital builds custom websites, digital marketing campaigns, and AmplifyFlow business automation for businesses across Odisha, India, and worldwide.",
     images: [
       {
         url: "/artworks/hero-sculpture.jpg",
         width: 1152,
         height: 864,
-        alt: "AmplifyCO.digital — Custom Websites, Marketing & Business Automation Studio",
+        alt: "AmplifyCO.digital — Website Development, Digital Marketing & Business Automation Studio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "AmplifyCO.digital | Turn Your Business Into a Brand",
+    title:
+      "AmplifyCO.digital | Website Development, Digital Marketing & Business Automation",
     description:
-      "Custom websites, digital marketing campaigns, and AmplifyFlow business automation engineered to grow ambitious brands.",
+      "AmplifyCO.digital builds custom websites, digital marketing campaigns, and AmplifyFlow business automation for businesses across Odisha, India, and worldwide.",
     images: ["/artworks/hero-sculpture.jpg"],
   },
 };

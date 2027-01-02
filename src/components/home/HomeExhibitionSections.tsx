@@ -77,7 +77,7 @@ export default function HomeExhibitionSections() {
             data-fade-up
             className="mt-6 sm:mt-8 text-lg sm:text-2xl md:text-[1.75rem] font-sans font-light tracking-[-0.02em] leading-[1.4] text-[#D4D3CE] max-w-3xl"
           >
-            We combine custom websites, marketing campaigns, and AmplifyFlow business automation to turn visitor attention into loyal customers.
+            AmplifyCO.digital is a website development, digital marketing, and business automation agency serving businesses across Odisha, India, and internationally—and creator of AmplifyFlow.
           </p>
         </div>
 

@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
-const DEFAULT_TITLE = "AmplifyCO.digital | Turn Your Business Into a Brand";
+const DEFAULT_TITLE =
+  "AmplifyCO.digital | Website Development, Digital Marketing & Business Automation";
 const AWAY_TITLE = "Ready to Amplify?";
 const MARK_SRC = "/favicon-logo-mark.png";
 const STATIC_ICON_SRC = "/favicon-static.png";
@@ -21,7 +23,22 @@ function easeOutCubic(t: number) {
 }
 
 export default function BrowserTabExperience() {
+  const pathname = usePathname();
   const originalTitleRef = useRef<string>(DEFAULT_TITLE);
+
+  // Sync baseline title whenever the user navigates between routes
+  useEffect(() => {
+    const syncTimeout = window.setTimeout(() => {
+      if (
+        document.visibilityState === "visible" &&
+        document.title &&
+        document.title !== AWAY_TITLE
+      ) {
+        originalTitleRef.current = document.title;
+      }
+    }, 60);
+    return () => window.clearTimeout(syncTimeout);
+  }, [pathname]);
 
   // Dynamic browser tab title when visitor switches away and returns
   useEffect(() => {

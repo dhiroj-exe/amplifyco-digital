@@ -251,7 +251,7 @@ export default function ContactSection() {
                 </span>
               </div>
               <p className="text-lg font-sans font-medium text-[#EDEBE6]">
-                Global Remote / Online
+                Odisha, India &amp; International (Remote)
               </p>
             </div>
 
